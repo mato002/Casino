@@ -1,0 +1,9 @@
+{
+  "is_logged_in": false,
+  "username": null,
+  "balance": null,
+  "last_login": null,
+  "session_active": false,
+  "login_attempts": 0,
+  "max_login_attempts": 3
+}

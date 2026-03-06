@@ -1,0 +1,276 @@
+/* Betika Bot Dashboard Styles */
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.95);
+}
+
+.card-header {
+    border-radius: 15px 15px 0 0 !important;
+    border: none;
+    font-weight: 600;
+}
+
+/* Result Display */
+.result-display {
+    padding: 20px;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-number {
+    font-size: 4rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.result-type {
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.no-result {
+    color: #6c757d;
+    font-size: 1.2rem;
+    font-style: italic;
+}
+
+/* Roulette Number Colors */
+.number-red {
+    color: #dc3545;
+    background: linear-gradient(45deg, #dc3545, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.number-black {
+    color: #212529;
+    background: linear-gradient(45deg, #212529, #495057);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.number-green {
+    color: #198754;
+    background: linear-gradient(45deg, #198754, #40c057);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Stats Display */
+.stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #495057;
+}
+
+.stat-value-lg {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Recent Results */
+.recent-results {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 60px;
+}
+
+.result-chip {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+    color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+}
+
+.result-chip:hover {
+    transform: scale(1.1);
+}
+
+.result-chip.red {
+    background: linear-gradient(45deg, #dc3545, #ff6b6b);
+}
+
+.result-chip.black {
+    background: linear-gradient(45deg, #212529, #495057);
+}
+
+.result-chip.green {
+    background: linear-gradient(45deg, #198754, #40c057);
+}
+
+/* Active Patterns */
+.pattern-item {
+    background: linear-gradient(45deg, #ffc107, #ffca2a);
+    color: #212529;
+    padding: 10px 15px;
+    border-radius: 25px;
+    margin: 5px;
+    display: inline-block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+.pattern-high {
+    background: linear-gradient(45deg, #dc3545, #ff6b6b);
+    color: white;
+}
+
+.pattern-medium {
+    background: linear-gradient(45deg, #ffc107, #ffca2a);
+    color: #212529;
+}
+
+/* Current Bet Display */
+.current-bet {
+    background: linear-gradient(45deg, #198754, #40c057);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.bet-amount {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.bet-target {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Bot Status Toggle */
+.form-check-input:checked {
+    background-color: #198754;
+    border-color: #198754;
+}
+
+#botStatus {
+    font-weight: 600;
+}
+
+.bot-running {
+    color: #198754 !important;
+}
+
+.bot-stopped {
+    color: #dc3545 !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .result-number {
+        font-size: 3rem;
+    }
+    
+    .stat-value {
+        font-size: 1.5rem;
+    }
+    
+    .stat-value-lg {
+        font-size: 2rem;
+    }
+    
+    .result-chip {
+        width: 35px;
+        height: 35px;
+        font-size: 0.7rem;
+    }
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-in {
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* Button Styles */
+.btn {
+    border-radius: 25px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #212529 0%, #495057 100%) !important;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+/* Loading Spinner */
+.spinner {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #198754;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+    display: inline-block;
+    margin-right: 10px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
