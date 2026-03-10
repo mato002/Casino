@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Betika Bot - No Limitations</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    
+    <style>
+        :root {
+            --ultimate-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            --dark-bg: #0a0a0a;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --accent-gold: #ffd700;
+            --accent-neon: #00ff88;
+            --accent-danger: #ff4757;
+        }
+
+        body {
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(245, 87, 108, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 255, 136, 0.05) 0%, transparent 50%);
+        }
+
+        .ultimate-header {
+            background: var(--ultimate-gradient);
+            padding: 1rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ultimate-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .ultimate-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ultimate-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--ultimate-gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .ultimate-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .ultimate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+            border-color: var(--accent-neon);
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--ultimate-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .metric-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .ultimate-button {
+            background: var(--ultimate-gradient);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ultimate-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.3s ease;
+        }
+
+        .ultimate-button:hover::before {
+            left: 100%;
+        }
+
+        .ultimate-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        .status-active {
+            background: var(--accent-neon);
+            box-shadow: 0 0 20px var(--accent-neon);
+        }
+
+        .status-inactive {
+            background: var(--accent-danger);
+            box-shadow: 0 0 20px var(--accent-danger);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+        }
+
+        .performance-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .performance-fill {
+            height: 100%;
+            background: var(--ultimate-gradient);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+            position: relative;
+        }
+
+        .performance-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        .feature-badge {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--accent-neon);
+            color: var(--accent-neon);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-top: 1rem;
+        }
+
+        .no-limits-banner {
+            background: var(--ultimate-gradient);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .no-limits-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .ultimate-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .system-monitor {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .system-metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .loading-spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-top: 2px solid var(--accent-neon);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Ultimate Header -->
+    <header class="ultimate-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="mb-0">
+                        <i class="fas fa-rocket me-3"></i>
+                        Ultimate Betika Bot
+                    </h1>
+                    <p class="mb-0 opacity-75">NO LIMITATIONS MODE</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="d-inline-block me-3">
+                        <span class="status-indicator" id="statusIndicator"></span>
+                        <span id="statusText">Initializing...</span>
+                    </div>
+                    <button class="ultimate-button" id="startBtn" onclick="toggleBot()">
+                        <i class="fas fa-play me-2"></i>Start Ultimate
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- No Limits Banner -->
+    <div class="container mt-4">
+        <div class="no-limits-banner">
+            <h2 class="mb-3">
+                <i class="fas fa-infinity me-3"></i>
+                LIMITATIONS REMOVED
+            </h2>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="metric-value">100K</div>
+                    <div class="metric-label">Max Stake (KSh)</div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-value">10K</div>
+                    <div class="metric-label">Daily Bets</div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-value">100</div>
+                    <div class="metric-label">Max Accounts</div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-value">50ms</div>
+                    <div class="metric-label">Update Speed</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <!-- Ultimate Metrics -->
+            <div class="col-lg-8">
+                <div class="ultimate-card">
+                    <h3 class="mb-4">
+                        <i class="fas fa-chart-line me-2"></i>
+                        Ultimate Performance
+                    </h3>
+                    
+                    <div class="ultimate-stats-grid">
+                        <div class="text-center">
+                            <div class="metric-value" id="totalBets">0</div>
+                            <div class="metric-label">Total Bets</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="metric-value" id="totalProfit">0</div>
+                            <div class="metric-label">Profit (KSh)</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="metric-value" id="winRate">0%</div>
+                            <div class="metric-label">Win Rate</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="metric-value" id="roi">0%</div>
+                            <div class="metric-label">ROI</div>
+                        </div>
+                    </div>
+
+                    <!-- Performance Chart -->
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Pattern Analysis -->
+                <div class="ultimate-card mt-4">
+                    <h3 class="mb-4">
+                        <i class="fas fa-brain me-2"></i>
+                        ML Pattern Analysis
+                    </h3>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="system-metric">
+                                <span>ML Accuracy</span>
+                                <span id="mlAccuracy">0%</span>
+                            </div>
+                            <div class="performance-bar">
+                                <div class="performance-fill" id="mlAccuracyBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="system-metric">
+                                <span>Patterns Detected</span>
+                                <span id="patternsDetected">0</span>
+                            </div>
+                            <div class="performance-bar">
+                                <div class="performance-fill" id="patternsBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container mt-3">
+                        <canvas id="patternChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Side Panel -->
+            <div class="col-lg-4">
+                <!-- System Performance -->
+                <div class="ultimate-card">
+                    <h3 class="mb-4">
+                        <i class="fas fa-tachometer-alt me-2"></i>
+                        System Performance
+                    </h3>
+                    
+                    <div class="system-monitor">
+                        <div class="system-metric">
+                            <span>CPU Usage</span>
+                            <span id="cpuUsage">0%</span>
+                        </div>
+                        <div class="performance-bar">
+                            <div class="performance-fill" id="cpuBar" style="width: 0%"></div>
+                        </div>
+                        
+                        <div class="system-metric">
+                            <span>Memory Usage</span>
+                            <span id="memoryUsage">0%</span>
+                        </div>
+                        <div class="performance-bar">
+                            <div class="performance-fill" id="memoryBar" style="width: 0%"></div>
+                        </div>
+                        
+                        <div class="system-metric">
+                            <span>Response Time</span>
+                            <span id="responseTime">0ms</span>
+                        </div>
+                        
+                        <div class="system-metric">
+                            <span>Active Connections</span>
+                            <span id="activeConnections">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Multi-Account Status -->
+                <div class="ultimate-card mt-4">
+                    <h3 class="mb-4">
+                        <i class="fas fa-users me-2"></i>
+                        Multi-Account Status
+                    </h3>
+                    
+                    <div class="text-center mb-3">
+                        <div class="metric-value" id="activeAccounts">0</div>
+                        <div class="metric-label">Active Accounts</div>
+                    </div>
+                    
+                    <div class="text-center mb-3">
+                        <div class="metric-value" id="totalAccounts">0</div>
+                        <div class="metric-label">Total Accounts</div>
+                    </div>
+                    
+                    <button class="ultimate-button w-100" onclick="createAccount()">
+                        <i class="fas fa-plus me-2"></i>Create Account
+                    </button>
+                </div>
+
+                <!-- Features Status -->
+                <div class="ultimate-card mt-4">
+                    <h3 class="mb-4">
+                        <i class="fas fa-star me-2"></i>
+                        Ultimate Features
+                    </h3>
+                    
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="feature-badge">ML Patterns</span>
+                        <span class="feature-badge">Real-Time API</span>
+                        <span class="feature-badge">Multi-Account</span>
+                        <span class="feature-badge">Arbitrage</span>
+                        <span class="feature-badge">Risk Management</span>
+                        <span class="feature-badge">Unlimited Betting</span>
+                    </div>
+                </div>
+
+                <!-- Manual Controls -->
+                <div class="ultimate-card mt-4">
+                    <h3 class="mb-4">
+                        <i class="fas fa-gamepad me-2"></i>
+                        Manual Controls
+                    </h3>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Add Result</label>
+                        <div class="input-group">
+                            <input type="number" class="form-control" id="manualResult" placeholder="0-36" min="0" max="36">
+                            <button class="btn ultimate-button" onclick="addManualResult()">Add</button>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Quick Add</label>
+                        <div class="btn-group w-100" role="group">
+                            <button class="btn btn-outline-light" onclick="quickAdd('red')">Red</button>
+                            <button class="btn btn-outline-light" onclick="quickAdd('black')">Black</button>
+                            <button class="btn btn-outline-light" onclick="quickAdd('odd')">Odd</button>
+                            <button class="btn btn-outline-light" onclick="quickAdd('even')">Even</button>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Strategy</label>
+                        <select class="form-select" id="strategySelect" onchange="changeStrategy()">
+                            <option value="moderate">Moderate</option>
+                            <option value="conservative">Conservative</option>
+                            <option value="aggressive">Aggressive</option>
+                            <option value="fibonacci">Fibonacci</option>
+                            <option value="labouchere">Labouchere</option>
+                            <option value="d_alembert">D'Alembert</option>
+                            <option value="paroli">Paroli</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-danger w-100" onclick="emergencyStop()">
+                        <i class="fas fa-stop me-2"></i>Emergency Stop
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Socket connection
+        const socket = io();
+        let botRunning = false;
+        let performanceChart, patternChart;
+
+        // Initialize charts
+        function initCharts() {
+            // Performance chart
+            const perfCtx = document.getElementById('performanceChart').getContext('2d');
+            performanceChart = new Chart(perfCtx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Profit',
+                        data: [],
+                        borderColor: '#00ff88',
+                        backgroundColor: 'rgba(0, 255, 136, 0.1)',
+                        tension: 0.4
+                    }, {
+                        label: 'Bets',
+                        data: [],
+                        borderColor: '#667eea',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#ffffff' }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#ffffff' }
+                        },
+                        y: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#ffffff' }
+                        }
+                    }
+                }
+            });
+
+            // Pattern chart
+            const patternCtx = document.getElementById('patternChart').getContext('2d');
+            patternChart = new Chart(patternCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Successful', 'Failed', 'Pending'],
+                    datasets: [{
+                        data: [0, 0, 0],
+                        backgroundColor: ['#00ff88', '#ff4757', '#667eea']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#ffffff' }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Socket events
+        socket.on('connect', () => {
+            console.log('Connected to Ultimate Bot');
+            updateStatus('Connected', true);
+        });
+
+        socket.on('ultimate_update', (data) => {
+            updateUltimateDisplay(data);
+        });
+
+        socket.on('ultimate_status_update', (data) => {
+            updateStatusDisplay(data);
+        });
+
+        // Update functions
+        function updateUltimateDisplay(data) {
+            // Update metrics
+            const metrics = data.bot_status.metrics;
+            document.getElementById('totalBets').textContent = metrics.total_bets.toLocaleString();
+            document.getElementById('totalProfit').textContent = metrics.total_profit.toFixed(0);
+            document.getElementById('winRate').textContent = (metrics.win_rate * 100).toFixed(1) + '%';
+            document.getElementById('roi').textContent = metrics.roi.toFixed(1) + '%';
+
+            // Update ML metrics
+            document.getElementById('mlAccuracy').textContent = (metrics.ml_accuracy * 100).toFixed(1) + '%';
+            document.getElementById('patternsDetected').textContent = metrics.patterns_detected.toLocaleString();
+
+            // Update progress bars
+            document.getElementById('mlAccuracyBar').style.width = (metrics.ml_accuracy * 100) + '%';
+            document.getElementById('patternsBar').style.width = Math.min(metrics.patterns_detected / 10, 100) + '%';
+
+            // Update accounts
+            document.getElementById('activeAccounts').textContent = data.bot_status.accounts.active.toLocaleString();
+            document.getElementById('totalAccounts').textContent = data.bot_status.accounts.total.toLocaleString();
+
+            // Update system performance
+            const system = data.system_performance;
+            document.getElementById('cpuUsage').textContent = system.cpu_usage.toFixed(1) + '%';
+            document.getElementById('memoryUsage').textContent = system.memory_usage.toFixed(1) + '%';
+            document.getElementById('responseTime').textContent = data.web_performance.response_time_ms.toFixed(1) + 'ms';
+            document.getElementById('activeConnections').textContent = data.web_performance.active_connections;
+
+            // Update system bars
+            document.getElementById('cpuBar').style.width = system.cpu_usage + '%';
+            document.getElementById('memoryBar').style.width = system.memory_usage + '%';
+
+            // Update charts
+            updateCharts(metrics);
+        }
+
+        function updateCharts(metrics) {
+            // Update performance chart
+            if (performanceChart) {
+                const now = new Date().toLocaleTimeString();
+                performanceChart.data.labels.push(now);
+                performanceChart.data.datasets[0].data.push(metrics.total_profit);
+                performanceChart.data.datasets[1].data.push(metrics.total_bets);
+
+                // Keep only last 20 data points
+                if (performanceChart.data.labels.length > 20) {
+                    performanceChart.data.labels.shift();
+                    performanceChart.data.datasets[0].data.shift();
+                    performanceChart.data.datasets[1].data.shift();
+                }
+
+                performanceChart.update('none');
+            }
+
+            // Update pattern chart
+            if (patternChart) {
+                const patternData = data.bot_status.pattern_performance;
+                if (patternData.patterns_tracked) {
+                    patternChart.data.datasets[0].data = [
+                        patternData.successful_patterns || 0,
+                        patternData.failed_patterns || 0,
+                        patternData.pending_patterns || 0
+                    ];
+                    patternChart.update('none');
+                }
+            }
+        }
+
+        function updateStatus(text, active) {
+            document.getElementById('statusText').textContent = text;
+            const indicator = document.getElementById('statusIndicator');
+            indicator.className = 'status-indicator ' + (active ? 'status-active' : 'status-inactive');
+        }
+
+        // Control functions
+        function toggleBot() {
+            const btn = document.getElementById('startBtn');
+            
+            if (!botRunning) {
+                fetch('/api/start', { method: 'POST' })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            botRunning = true;
+                            btn.innerHTML = '<i class="fas fa-stop me-2"></i>Stop Ultimate';
+                            btn.classList.remove('ultimate-button');
+                            btn.classList.add('btn-danger');
+                            updateStatus('Running', true);
+                        }
+                    });
+            } else {
+                fetch('/api/stop', { method: 'POST' })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            botRunning = false;
+                            btn.innerHTML = '<i class="fas fa-play me-2"></i>Start Ultimate';
+                            btn.classList.remove('btn-danger');
+                            btn.classList.add('ultimate-button');
+                            updateStatus('Stopped', false);
+                        }
+                    });
+            }
+        }
+
+        function addManualResult() {
+            const input = document.getElementById('manualResult');
+            const value = parseInt(input.value);
+            
+            if (value >= 0 && value <= 36) {
+                fetch('/api/manual_result', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ number: value })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        input.value = '';
+                        showNotification('Result added successfully', 'success');
+                    }
+                });
+            }
+        }
+
+        function quickAdd(type) {
+            fetch('/api/manual_result', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ type: type })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showNotification(`${type} result added`, 'success');
+                }
+            });
+        }
+
+        function changeStrategy() {
+            const strategy = document.getElementById('strategySelect').value;
+            
+            fetch('/api/change_strategy', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ strategy: strategy })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showNotification(`Strategy changed to ${strategy}`, 'success');
+                }
+            });
+        }
+
+        function createAccount() {
+            fetch('/api/create_account', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showNotification('Account created successfully', 'success');
+                }
+            });
+        }
+
+        function emergencyStop() {
+            if (confirm('Are you sure you want to emergency stop the bot?')) {
+                fetch('/api/emergency_stop', { method: 'POST' })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            botRunning = false;
+                            updateStatus('Emergency Stopped', false);
+                            showNotification('Emergency stop activated', 'danger');
+                        }
+                    });
+            }
+        }
+
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type} position-fixed top-0 end-0 m-3`;
+            notification.style.zIndex = '9999';
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initCharts();
+            
+            // Load initial status
+            fetch('/api/status')
+                .then(response => response.json())
+                .then(data => {
+                    updateStatusDisplay(data);
+                });
+        });
+    </script>
+</body>
+</html>

@@ -15,7 +15,8 @@ from casino_bot.betika_integration import (
     BetikaGameType, BetikaResultType, BetikaGameResult, 
     BetikaPatternDetector
 )
-from casino_bot.core.betting_engine import BettingEngine
+from casino_bot.core.improved_betting_bot import ImprovedBettingBot
+from casino_bot.controllers.smart_stake_controller import StakingStrategyEngine
 from casino_bot.controllers.stake_controller import StakeController
 from casino_bot.utils.result_collector import ResultType
 
@@ -258,6 +259,16 @@ web_bot = WebBetikaBot()
 def index():
     """Main dashboard page"""
     return render_template('index.html')
+
+@app.route('/mobile')
+def mobile():
+    """Mobile dashboard page"""
+    return render_template('mobile.html')
+
+@app.route('/admin')
+def admin():
+    """Admin panel page"""
+    return render_template('admin.html')
 
 @app.route('/api/status')
 def api_status():

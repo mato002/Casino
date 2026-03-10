@@ -1,0 +1,326 @@
+2026-03-06 12:29:23,029 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.106.85.223:5000
+2026-03-06 12:29:23,030 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-06 12:29:23,031 - werkzeug - INFO -  * Restarting with stat
+2026-03-06 12:29:26,315 - werkzeug - WARNING -  * Debugger is active!
+2026-03-06 12:29:26,324 - werkzeug - INFO -  * Debugger PIN: 703-907-628
+2026-03-06 12:29:26,365 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:29:26] "GET /socket.io/?EIO=4&transport=polling&t=Pp4rmkO HTTP/1.1" 200 -
+2026-03-06 12:29:26,367 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:29:26] "GET /socket.io/?EIO=4&transport=polling&t=Pp4rodK HTTP/1.1" 200 -
+2026-03-06 12:29:26,370 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:29:26] "GET /socket.io/?EIO=4&transport=polling&t=Pp4rpbW HTTP/1.1" 200 -
+2026-03-06 12:29:26,428 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:29:26] "POST /socket.io/?EIO=4&transport=polling&t=Pp4rpte&sid=JPtopFFVsIM_twpKAAAB HTTP/1.1" 200 -
+2026-03-06 12:29:26,430 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:29:26] "GET /socket.io/?EIO=4&transport=polling&t=Pp4rpti&sid=JPtopFFVsIM_twpKAAAB HTTP/1.1" 200 -
+2026-03-06 12:29:26,450 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:29:26] "POST /socket.io/?EIO=4&transport=polling&t=Pp4rpto&sid=FqGzlzK8iXBkOzrUAAAA HTTP/1.1" 200 -
+2026-03-06 12:29:26,452 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:29:26] "GET /socket.io/?EIO=4&transport=polling&t=Pp4rptz&sid=FqGzlzK8iXBkOzrUAAAA HTTP/1.1" 200 -
+2026-03-06 12:29:26,456 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:29:26] "POST /socket.io/?EIO=4&transport=polling&t=Pp4rpt-&sid=KT3gxFimXTdgoxuvAAAC HTTP/1.1" 200 -
+2026-03-06 12:29:26,479 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:29:26] "GET /socket.io/?EIO=4&transport=polling&t=Pp4rpu0&sid=KT3gxFimXTdgoxuvAAAC HTTP/1.1" 200 -
+2026-03-06 12:29:26,495 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:29:26] "GET /socket.io/?EIO=4&transport=polling&t=Pp4rpug&sid=JPtopFFVsIM_twpKAAAB HTTP/1.1" 200 -
+2026-03-06 12:29:26,520 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:29:26] "GET /socket.io/?EIO=4&transport=polling&t=Pp4rpvB&sid=FqGzlzK8iXBkOzrUAAAA HTTP/1.1" 200 -
+2026-03-06 12:29:26,528 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:29:26] "GET /socket.io/?EIO=4&transport=polling&t=Pp4rpvb&sid=JPtopFFVsIM_twpKAAAB HTTP/1.1" 200 -
+2026-03-06 12:29:26,549 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:29:26] "GET /socket.io/?EIO=4&transport=polling&t=Pp4rpvW&sid=KT3gxFimXTdgoxuvAAAC HTTP/1.1" 200 -
+2026-03-06 12:29:37,063 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:29:37] "GET / HTTP/1.1" 200 -
+2026-03-06 12:29:37,679 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:29:37] "GET /static/js/pro-dashboard.js HTTP/1.1" 200 -
+2026-03-06 12:29:37,709 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:29:37] "GET /static/css/pro-dashboard.css HTTP/1.1" 200 -
+2026-03-06 12:29:40,863 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:29:40] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-06 12:29:47,248 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:29:47] "GET /socket.io/?EIO=4&transport=polling&t=Pp4ruwm HTTP/1.1" 200 -
+2026-03-06 12:29:47,589 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:29:47] "[35m[1mGET /api/status HTTP/1.1[0m" 500 -
+2026-03-06 12:29:47,599 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:29:47] "POST /socket.io/?EIO=4&transport=polling&t=Pp4rv1u&sid=m3EYPbENtZ9CNqeNAAAG HTTP/1.1" 200 -
+2026-03-06 12:29:47,658 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:29:47] "GET /socket.io/?EIO=4&transport=polling&t=Pp4rv1x&sid=m3EYPbENtZ9CNqeNAAAG HTTP/1.1" 200 -
+2026-03-06 12:29:47,722 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:29:47] "GET /socket.io/?EIO=4&transport=polling&t=Pp4rv4N&sid=m3EYPbENtZ9CNqeNAAAG HTTP/1.1" 200 -
+2026-03-06 12:30:01,276 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:30:01] "POST /api/start HTTP/1.1" 200 -
+2026-03-06 12:31:25,278 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:31:25] "POST /api/start HTTP/1.1" 200 -
+2026-03-06 12:31:41,589 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:31:41] "GET / HTTP/1.1" 200 -
+2026-03-06 12:31:41,709 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:31:41] "GET /static/css/pro-dashboard.css HTTP/1.1" 200 -
+2026-03-06 12:31:41,721 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:31:41] "GET /static/js/pro-dashboard.js HTTP/1.1" 200 -
+2026-03-06 12:31:56,217 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:31:56] "GET /socket.io/?EIO=4&transport=polling&t=Pp4sOSL HTTP/1.1" 200 -
+2026-03-06 12:31:56,454 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:31:56] "POST /socket.io/?EIO=4&transport=polling&t=Pp4sOWB&sid=JghWlrgxirQWut89AAAI HTTP/1.1" 200 -
+2026-03-06 12:31:56,459 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:31:56] "GET /socket.io/?EIO=4&transport=polling&t=Pp4sOWF&sid=JghWlrgxirQWut89AAAI HTTP/1.1" 200 -
+2026-03-06 12:31:56,478 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:31:56] "[35m[1mGET /api/status HTTP/1.1[0m" 500 -
+2026-03-06 12:31:56,491 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:31:56] "GET /socket.io/?EIO=4&transport=polling&t=Pp4sOWs&sid=JghWlrgxirQWut89AAAI HTTP/1.1" 200 -
+2026-03-06 12:32:08,779 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:32:08] "GET /socket.io/?EIO=4&transport=websocket&sid=JghWlrgxirQWut89AAAI HTTP/1.1" 200 -
+2026-03-06 12:34:09,181 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:34:09] "GET /socket.io/?EIO=4&transport=websocket&sid=m3EYPbENtZ9CNqeNAAAG HTTP/1.1" 200 -
+2026-03-06 12:34:09,311 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:34:09] "GET / HTTP/1.1" 200 -
+2026-03-06 12:34:09,420 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:34:09] "[36mGET /static/css/pro-dashboard.css HTTP/1.1[0m" 304 -
+2026-03-06 12:34:09,475 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:34:09] "[36mGET /static/js/pro-dashboard.js HTTP/1.1[0m" 304 -
+2026-03-06 12:34:09,622 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:34:09] "GET /socket.io/?EIO=4&transport=polling&t=Pp4sv10 HTTP/1.1" 200 -
+2026-03-06 12:34:09,822 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:34:09] "[35m[1mGET /api/status HTTP/1.1[0m" 500 -
+2026-03-06 12:34:09,850 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:34:09] "POST /socket.io/?EIO=4&transport=polling&t=Pp4sv2_&sid=7i2w3CoZ77MU-OwdAAAK HTTP/1.1" 200 -
+2026-03-06 12:34:09,857 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:34:09] "GET /socket.io/?EIO=4&transport=polling&t=Pp4sv33&sid=7i2w3CoZ77MU-OwdAAAK HTTP/1.1" 200 -
+2026-03-06 12:34:09,912 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:34:09] "GET /socket.io/?EIO=4&transport=polling&t=Pp4sv5M&sid=7i2w3CoZ77MU-OwdAAAK HTTP/1.1" 200 -
+2026-03-06 12:34:14,126 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:34:14] "POST /api/start HTTP/1.1" 200 -
+2026-03-06 12:36:07,995 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:07] "GET /socket.io/?EIO=4&transport=websocket&sid=7i2w3CoZ77MU-OwdAAAK HTTP/1.1" 200 -
+2026-03-06 12:36:08,181 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:08] "GET / HTTP/1.1" 200 -
+2026-03-06 12:36:08,469 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:08] "[36mGET /static/css/pro-dashboard.css HTTP/1.1[0m" 304 -
+2026-03-06 12:36:08,533 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:08] "[36mGET /static/js/pro-dashboard.js HTTP/1.1[0m" 304 -
+2026-03-06 12:36:08,982 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:08] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tM8N HTTP/1.1" 200 -
+2026-03-06 12:36:09,354 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:09] "[35m[1mGET /api/status HTTP/1.1[0m" 500 -
+2026-03-06 12:36:09,391 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:09] "POST /socket.io/?EIO=4&transport=polling&t=Pp4tMED&sid=8whLlt27FxMYU56fAAAM HTTP/1.1" 200 -
+2026-03-06 12:36:09,393 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:09] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tMEH&sid=8whLlt27FxMYU56fAAAM HTTP/1.1" 200 -
+2026-03-06 12:36:09,542 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:09] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tMIB&sid=8whLlt27FxMYU56fAAAM HTTP/1.1" 200 -
+2026-03-06 12:36:27,365 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:27] "GET /socket.io/?EIO=4&transport=websocket&sid=KT3gxFimXTdgoxuvAAAC HTTP/1.1" 200 -
+2026-03-06 12:36:27,507 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:27] "GET /mobile HTTP/1.1" 200 -
+2026-03-06 12:36:28,143 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:28] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tQl- HTTP/1.1" 200 -
+2026-03-06 12:36:28,359 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:28] "POST /socket.io/?EIO=4&transport=polling&t=Pp4tQs9&sid=VVeNMXeoIeEB_IvUAAAO HTTP/1.1" 200 -
+2026-03-06 12:36:28,360 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:28] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tQsD&sid=VVeNMXeoIeEB_IvUAAAO HTTP/1.1" 200 -
+2026-03-06 12:36:28,421 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:28] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tQvS&sid=VVeNMXeoIeEB_IvUAAAO HTTP/1.1" 200 -
+2026-03-06 12:36:30,527 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:30] "GET /socket.io/?EIO=4&transport=websocket&sid=FqGzlzK8iXBkOzrUAAAA HTTP/1.1" 200 -
+2026-03-06 12:36:30,582 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:30] "GET / HTTP/1.1" 200 -
+2026-03-06 12:36:30,741 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:30] "[36mGET /static/css/pro-dashboard.css HTTP/1.1[0m" 304 -
+2026-03-06 12:36:30,779 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:30] "[36mGET /static/js/pro-dashboard.js HTTP/1.1[0m" 304 -
+2026-03-06 12:36:31,048 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:31] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tRYN HTTP/1.1" 200 -
+2026-03-06 12:36:31,374 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:31] "[35m[1mGET /api/status HTTP/1.1[0m" 500 -
+2026-03-06 12:36:31,407 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:31] "POST /socket.io/?EIO=4&transport=polling&t=Pp4tRck&sid=sbo-j_9CstFAPbmTAAAQ HTTP/1.1" 200 -
+2026-03-06 12:36:31,408 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:31] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tRco&sid=sbo-j_9CstFAPbmTAAAQ HTTP/1.1" 200 -
+2026-03-06 12:36:31,467 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:36:31] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tRf6&sid=sbo-j_9CstFAPbmTAAAQ HTTP/1.1" 200 -
+2026-03-06 12:36:58,358 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.106.85.223:5000
+2026-03-06 12:36:58,358 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-06 12:36:58,359 - werkzeug - INFO -  * Restarting with stat
+2026-03-06 12:37:01,912 - werkzeug - WARNING -  * Debugger is active!
+2026-03-06 12:37:01,922 - werkzeug - INFO -  * Debugger PIN: 703-907-628
+2026-03-06 12:37:01,957 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:01] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tXmP HTTP/1.1" 200 -
+2026-03-06 12:37:01,959 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:01] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tXlQ HTTP/1.1" 200 -
+2026-03-06 12:37:01,963 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:01] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tYxJ HTTP/1.1" 200 -
+2026-03-06 12:37:01,978 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:01] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tYsg HTTP/1.1" 200 -
+2026-03-06 12:37:02,010 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:02] "POST /socket.io/?EIO=4&transport=polling&t=Pp4tZ6J&sid=FpUH3MKiuwK-nKUSAAAB HTTP/1.1" 200 -
+2026-03-06 12:37:02,032 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:02] "POST /socket.io/?EIO=4&transport=polling&t=Pp4tZ6K&sid=4j9eq9zf7TusAFKwAAAC HTTP/1.1" 200 -
+2026-03-06 12:37:02,038 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:02] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tZ6M&sid=FpUH3MKiuwK-nKUSAAAB HTTP/1.1" 200 -
+2026-03-06 12:37:02,039 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:02] "POST /socket.io/?EIO=4&transport=polling&t=Pp4tZ6K&sid=beBMz1JHapJkxqx_AAAA HTTP/1.1" 200 -
+2026-03-06 12:37:02,070 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:02] "POST /socket.io/?EIO=4&transport=polling&t=Pp4tZ6c&sid=M8I0Ts7xyonD7Ws6AAAD HTTP/1.1" 200 -
+2026-03-06 12:37:02,091 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:02] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tZ6e&sid=M8I0Ts7xyonD7Ws6AAAD HTTP/1.1" 200 -
+2026-03-06 12:37:02,110 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:02] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tZ6q&sid=4j9eq9zf7TusAFKwAAAC HTTP/1.1" 200 -
+2026-03-06 12:37:02,113 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:02] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tZ6p&sid=beBMz1JHapJkxqx_AAAA HTTP/1.1" 200 -
+2026-03-06 12:37:02,118 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:02] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tZ82&sid=FpUH3MKiuwK-nKUSAAAB HTTP/1.1" 200 -
+2026-03-06 12:37:02,153 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:02] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tZ8J&sid=M8I0Ts7xyonD7Ws6AAAD HTTP/1.1" 200 -
+2026-03-06 12:37:02,185 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:02] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tZ97&sid=beBMz1JHapJkxqx_AAAA HTTP/1.1" 200 -
+2026-03-06 12:37:02,207 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:02] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tZ9U&sid=FpUH3MKiuwK-nKUSAAAB HTTP/1.1" 200 -
+2026-03-06 12:37:02,217 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:02] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tZ92&sid=4j9eq9zf7TusAFKwAAAC HTTP/1.1" 200 -
+2026-03-06 12:37:10,085 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:10] "GET / HTTP/1.1" 200 -
+2026-03-06 12:37:10,750 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:10] "[36mGET /static/js/pro-dashboard.js HTTP/1.1[0m" 304 -
+2026-03-06 12:37:10,787 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:10] "[36mGET /static/css/pro-dashboard.css HTTP/1.1[0m" 304 -
+2026-03-06 12:37:11,037 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:11] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tbIi HTTP/1.1" 200 -
+2026-03-06 12:37:11,386 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:11] "[35m[1mGET /api/status HTTP/1.1[0m" 500 -
+2026-03-06 12:37:11,684 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:11] "POST /socket.io/?EIO=4&transport=polling&t=Pp4tbSJ&sid=3eEOiY_YrxIs6b6bAAAI HTTP/1.1" 200 -
+2026-03-06 12:37:11,686 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:11] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tbSQ&sid=3eEOiY_YrxIs6b6bAAAI HTTP/1.1" 200 -
+2026-03-06 12:37:11,811 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:11] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tbUj&sid=3eEOiY_YrxIs6b6bAAAI HTTP/1.1" 200 -
+2026-03-06 12:37:11,868 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:37:11] "GET /socket.io/?EIO=4&transport=polling&t=Pp4tbWE&sid=3eEOiY_YrxIs6b6bAAAI HTTP/1.1" 200 -
+2026-03-06 12:38:16,812 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:38:16] "GET / HTTP/1.1" 200 -
+2026-03-06 12:38:16,927 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:38:16] "[36mGET /static/css/pro-dashboard.css HTTP/1.1[0m" 304 -
+2026-03-06 12:38:16,941 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:38:16] "[36mGET /static/js/pro-dashboard.js HTTP/1.1[0m" 304 -
+2026-03-06 12:38:17,040 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:38:17] "GET /socket.io/?EIO=4&transport=polling&t=Pp4trQt HTTP/1.1" 200 -
+2026-03-06 12:38:17,148 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:38:17] "[35m[1mGET /api/status HTTP/1.1[0m" 500 -
+2026-03-06 12:38:17,191 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:38:17] "POST /socket.io/?EIO=4&transport=polling&t=Pp4trSg&sid=_LrZW9KKmu85WMm4AAAK HTTP/1.1" 200 -
+2026-03-06 12:38:17,195 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:38:17] "GET /socket.io/?EIO=4&transport=polling&t=Pp4trSi&sid=_LrZW9KKmu85WMm4AAAK HTTP/1.1" 200 -
+2026-03-06 12:38:17,240 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:38:17] "GET /socket.io/?EIO=4&transport=polling&t=Pp4trT_&sid=_LrZW9KKmu85WMm4AAAK HTTP/1.1" 200 -
+2026-03-06 12:39:55,412 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ADMIN\\Casino\\casino_bot\\core\\ultra_fast_betting_bot.py', reloading
+2026-03-06 12:39:55,575 - werkzeug - INFO -  * Restarting with stat
+2026-03-06 12:39:59,254 - werkzeug - WARNING -  * Debugger is active!
+2026-03-06 12:39:59,265 - werkzeug - INFO -  * Debugger PIN: 703-907-628
+2026-03-06 12:39:59,302 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uDkL HTTP/1.1" 200 -
+2026-03-06 12:39:59,303 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uDku HTTP/1.1" 200 -
+2026-03-06 12:39:59,306 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uDkq HTTP/1.1" 200 -
+2026-03-06 12:39:59,315 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uDkq HTTP/1.1" 200 -
+2026-03-06 12:39:59,329 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uDx1 HTTP/1.1" 200 -
+2026-03-06 12:39:59,337 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uD-7 HTTP/1.1" 200 -
+2026-03-06 12:39:59,360 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "POST /socket.io/?EIO=4&transport=polling&t=Pp4uEPE&sid=XVETZojN6vAsXYu5AAAA HTTP/1.1" 200 -
+2026-03-06 12:39:59,363 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uEPH&sid=XVETZojN6vAsXYu5AAAA HTTP/1.1" 200 -
+2026-03-06 12:39:59,398 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "POST /socket.io/?EIO=4&transport=polling&t=Pp4uEPp&sid=r-IHJNGmt-NaxnP4AAAF HTTP/1.1" 200 -
+2026-03-06 12:39:59,400 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uEPr&sid=r-IHJNGmt-NaxnP4AAAF HTTP/1.1" 200 -
+2026-03-06 12:39:59,429 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uEQD&sid=XVETZojN6vAsXYu5AAAA HTTP/1.1" 200 -
+2026-03-06 12:39:59,448 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "POST /socket.io/?EIO=4&transport=polling&t=Pp4uEQG&sid=UQPNgj9kvStzKCTiAAAC HTTP/1.1" 200 -
+2026-03-06 12:39:59,449 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uEQH&sid=UQPNgj9kvStzKCTiAAAC HTTP/1.1" 200 -
+2026-03-06 12:39:59,479 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "POST /socket.io/?EIO=4&transport=polling&t=Pp4uEQR&sid=D8ax2zosyCOUiVYQAAAD HTTP/1.1" 200 -
+2026-03-06 12:39:59,481 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uEQV&sid=D8ax2zosyCOUiVYQAAAD HTTP/1.1" 200 -
+2026-03-06 12:39:59,484 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uEQx&sid=r-IHJNGmt-NaxnP4AAAF HTTP/1.1" 200 -
+2026-03-06 12:39:59,541 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "POST /socket.io/?EIO=4&transport=polling&t=Pp4uEQV&sid=0JxA9SxtQQOEvoGHAAAE HTTP/1.1" 200 -
+2026-03-06 12:39:59,545 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "POST /socket.io/?EIO=4&transport=polling&t=Pp4uESR&sid=so-boJLNwe_eQEazAAAB HTTP/1.1" 200 -
+2026-03-06 12:39:59,604 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uESb&sid=UQPNgj9kvStzKCTiAAAC HTTP/1.1" 200 -
+2026-03-06 12:39:59,633 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uETF&sid=so-boJLNwe_eQEazAAAB HTTP/1.1" 200 -
+2026-03-06 12:39:59,638 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uETb&sid=0JxA9SxtQQOEvoGHAAAE HTTP/1.1" 200 -
+2026-03-06 12:39:59,646 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uET8&sid=D8ax2zosyCOUiVYQAAAD HTTP/1.1" 200 -
+2026-03-06 12:39:59,656 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uET_&sid=UQPNgj9kvStzKCTiAAAC HTTP/1.1" 200 -
+2026-03-06 12:39:59,698 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uEUv&sid=UQPNgj9kvStzKCTiAAAC HTTP/1.1" 200 -
+2026-03-06 12:39:59,707 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uEUy&sid=D8ax2zosyCOUiVYQAAAD HTTP/1.1" 200 -
+2026-03-06 12:39:59,741 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:39:59] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uEVe&sid=D8ax2zosyCOUiVYQAAAD HTTP/1.1" 200 -
+2026-03-06 12:40:05,424 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ADMIN\\Casino\\casino_bot\\core\\ultra_fast_betting_bot.py', reloading
+2026-03-06 12:40:05,594 - werkzeug - INFO -  * Restarting with stat
+2026-03-06 12:40:08,517 - werkzeug - WARNING -  * Debugger is active!
+2026-03-06 12:40:08,524 - werkzeug - INFO -  * Debugger PIN: 703-907-628
+2026-03-06 12:40:08,553 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:08] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uGB2 HTTP/1.1" 200 -
+2026-03-06 12:40:08,553 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:08] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uGCU HTTP/1.1" 200 -
+2026-03-06 12:40:08,556 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:08] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uGDf HTTP/1.1" 200 -
+2026-03-06 12:40:08,559 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:08] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uGDU HTTP/1.1" 200 -
+2026-03-06 12:40:08,572 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:08] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uGDZ HTTP/1.1" 200 -
+2026-03-06 12:40:08,574 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:08] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uGQs HTTP/1.1" 200 -
+2026-03-06 12:40:08,614 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:08] "POST /socket.io/?EIO=4&transport=polling&t=Pp4uGfo&sid=apil3KlzoHtqtIneAAAA HTTP/1.1" 200 -
+2026-03-06 12:40:08,618 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:08] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uGfq&sid=apil3KlzoHtqtIneAAAA HTTP/1.1" 200 -
+2026-03-06 12:40:08,626 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:08] "POST /socket.io/?EIO=4&transport=polling&t=Pp4uGgI&sid=ADWpSJPX0w8hrh4KAAAF HTTP/1.1" 200 -
+2026-03-06 12:40:08,638 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:08] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uGgL&sid=ADWpSJPX0w8hrh4KAAAF HTTP/1.1" 200 -
+2026-03-06 12:40:08,653 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:08] "POST /socket.io/?EIO=4&transport=polling&t=Pp4uGg6&sid=_lwCJaygJ4eobVHgAAAB HTTP/1.1" 200 -
+2026-03-06 12:40:08,658 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:08] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uGg9&sid=_lwCJaygJ4eobVHgAAAB HTTP/1.1" 200 -
+2026-03-06 12:40:08,687 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:08] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uGgv&sid=apil3KlzoHtqtIneAAAA HTTP/1.1" 200 -
+2026-03-06 12:40:08,735 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:08] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uGh6&sid=ADWpSJPX0w8hrh4KAAAF HTTP/1.1" 200 -
+2026-03-06 12:40:08,790 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:08] "POST /socket.io/?EIO=4&transport=polling&t=Pp4uGga&sid=sgT3hCjVCaQLfixYAAAC HTTP/1.1" 200 -
+2026-03-06 12:40:08,849 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:08] "POST /socket.io/?EIO=4&transport=polling&t=Pp4uGh6&sid=jDCfGLFLHNcgjeGpAAAE HTTP/1.1" 200 -
+2026-03-06 12:40:08,893 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:08] "POST /socket.io/?EIO=4&transport=polling&t=Pp4uGh1&sid=_rrVISEopdUqlGXAAAAD HTTP/1.1" 200 -
+2026-03-06 12:40:08,940 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:08] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uGki&sid=sgT3hCjVCaQLfixYAAAC HTTP/1.1" 200 -
+2026-03-06 12:40:08,992 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:08] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uGm4&sid=_lwCJaygJ4eobVHgAAAB HTTP/1.1" 200 -
+2026-03-06 12:40:08,994 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:08] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uGky&sid=_rrVISEopdUqlGXAAAAD HTTP/1.1" 200 -
+2026-03-06 12:40:09,000 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:09] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uGm9&sid=jDCfGLFLHNcgjeGpAAAE HTTP/1.1" 200 -
+2026-03-06 12:40:09,062 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:09] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uGn2&sid=sgT3hCjVCaQLfixYAAAC HTTP/1.1" 200 -
+2026-03-06 12:40:09,064 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:09] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uGn9&sid=_lwCJaygJ4eobVHgAAAB HTTP/1.1" 200 -
+2026-03-06 12:40:09,124 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:09] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uGo7&sid=sgT3hCjVCaQLfixYAAAC HTTP/1.1" 200 -
+2026-03-06 12:40:09,131 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:09] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uGny&sid=_rrVISEopdUqlGXAAAAD HTTP/1.1" 200 -
+2026-03-06 12:40:09,136 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:09] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uGo6&sid=jDCfGLFLHNcgjeGpAAAE HTTP/1.1" 200 -
+2026-03-06 12:40:18,727 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ADMIN\\Casino\\casino_bot\\core\\ultra_fast_betting_bot.py', reloading
+2026-03-06 12:40:18,910 - werkzeug - INFO -  * Restarting with stat
+2026-03-06 12:40:21,584 - werkzeug - WARNING -  * Debugger is active!
+2026-03-06 12:40:21,590 - werkzeug - INFO -  * Debugger PIN: 703-907-628
+2026-03-06 12:40:21,623 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uJRh HTTP/1.1" 200 -
+2026-03-06 12:40:21,627 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uJTN HTTP/1.1" 200 -
+2026-03-06 12:40:21,628 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uJUL HTTP/1.1" 200 -
+2026-03-06 12:40:21,630 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uJVI HTTP/1.1" 200 -
+2026-03-06 12:40:21,635 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uJgg HTTP/1.1" 200 -
+2026-03-06 12:40:21,647 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uJgh HTTP/1.1" 200 -
+2026-03-06 12:40:21,671 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "POST /socket.io/?EIO=4&transport=polling&t=Pp4uJs1&sid=DtdB5TpHUl6eiOmzAAAA HTTP/1.1" 200 -
+2026-03-06 12:40:21,689 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "POST /socket.io/?EIO=4&transport=polling&t=Pp4uJsF&sid=WSiXzcnM6AlTAwNeAAAE HTTP/1.1" 200 -
+2026-03-06 12:40:21,691 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uJsH&sid=WSiXzcnM6AlTAwNeAAAE HTTP/1.1" 200 -
+2026-03-06 12:40:21,697 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "POST /socket.io/?EIO=4&transport=polling&t=Pp4uJsQ&sid=MHWdcON_y5if6kpVAAAF HTTP/1.1" 200 -
+2026-03-06 12:40:21,707 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uJsR&sid=MHWdcON_y5if6kpVAAAF HTTP/1.1" 200 -
+2026-03-06 12:40:21,728 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "POST /socket.io/?EIO=4&transport=polling&t=Pp4uJsq&sid=t8E3bV2HhHoy2KzBAAAD HTTP/1.1" 200 -
+2026-03-06 12:40:21,755 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "POST /socket.io/?EIO=4&transport=polling&t=Pp4uJsl&sid=EJ8CPzLGXQ9OQTOXAAAB HTTP/1.1" 200 -
+2026-03-06 12:40:21,757 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uJsx&sid=EJ8CPzLGXQ9OQTOXAAAB HTTP/1.1" 200 -
+2026-03-06 12:40:21,780 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uJtA&sid=WSiXzcnM6AlTAwNeAAAE HTTP/1.1" 200 -
+2026-03-06 12:40:21,783 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uJt2&sid=t8E3bV2HhHoy2KzBAAAD HTTP/1.1" 200 -
+2026-03-06 12:40:21,793 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "POST /socket.io/?EIO=4&transport=polling&t=Pp4uJtA&sid=CqjGdlv7c-BXJ-hyAAAC HTTP/1.1" 200 -
+2026-03-06 12:40:21,795 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uJtA&sid=DtdB5TpHUl6eiOmzAAAA HTTP/1.1" 200 -
+2026-03-06 12:40:21,804 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uJtH&sid=CqjGdlv7c-BXJ-hyAAAC HTTP/1.1" 200 -
+2026-03-06 12:40:21,834 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uJtR&sid=MHWdcON_y5if6kpVAAAF HTTP/1.1" 200 -
+2026-03-06 12:40:21,836 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uJuh&sid=t8E3bV2HhHoy2KzBAAAD HTTP/1.1" 200 -
+2026-03-06 12:40:21,864 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uJu3&sid=EJ8CPzLGXQ9OQTOXAAAB HTTP/1.1" 200 -
+2026-03-06 12:40:21,877 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uJvN&sid=t8E3bV2HhHoy2KzBAAAD HTTP/1.1" 200 -
+2026-03-06 12:40:21,883 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uJut&sid=DtdB5TpHUl6eiOmzAAAA HTTP/1.1" 200 -
+2026-03-06 12:40:21,890 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:40:21] "GET /socket.io/?EIO=4&transport=polling&t=Pp4uJus&sid=CqjGdlv7c-BXJ-hyAAAC HTTP/1.1" 200 -
+2026-03-06 12:45:53,501 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.106.85.223:5000
+2026-03-06 12:45:53,501 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-03-06 12:45:53,502 - werkzeug - INFO -  * Restarting with stat
+2026-03-06 12:45:56,263 - werkzeug - WARNING -  * Debugger is active!
+2026-03-06 12:45:56,270 - werkzeug - INFO -  * Debugger PIN: 703-907-628
+2026-03-06 12:45:56,299 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:45:56] "GET /socket.io/?EIO=4&transport=polling&t=Pp4vZhc HTTP/1.1" 200 -
+2026-03-06 12:45:56,302 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:45:56] "GET /socket.io/?EIO=4&transport=polling&t=Pp4vahP HTTP/1.1" 200 -
+2026-03-06 12:45:56,306 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:45:56] "GET /socket.io/?EIO=4&transport=polling&t=Pp4vbJV HTTP/1.1" 200 -
+2026-03-06 12:45:56,324 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:45:56] "GET /socket.io/?EIO=4&transport=polling&t=Pp4vbRt HTTP/1.1" 200 -
+2026-03-06 12:45:56,344 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:45:56] "POST /socket.io/?EIO=4&transport=polling&t=Pp4vbZK&sid=l0sxTOWHhzs0cks7AAAA HTTP/1.1" 200 -
+2026-03-06 12:45:56,348 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:45:56] "GET /socket.io/?EIO=4&transport=polling&t=Pp4vbZM&sid=l0sxTOWHhzs0cks7AAAA HTTP/1.1" 200 -
+2026-03-06 12:45:56,377 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:45:56] "GET /socket.io/?EIO=4&transport=polling&t=Pp4vba3&sid=l0sxTOWHhzs0cks7AAAA HTTP/1.1" 200 -
+2026-03-06 12:45:56,391 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:45:56] "POST /socket.io/?EIO=4&transport=polling&t=Pp4vba1&sid=zR8o3bMV8iL6FxS9AAAD HTTP/1.1" 200 -
+2026-03-06 12:45:56,406 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:45:56] "POST /socket.io/?EIO=4&transport=polling&t=Pp4vbZs&sid=Wf61ukrwp0LR7-e4AAAB HTTP/1.1" 200 -
+2026-03-06 12:45:56,447 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:45:56] "GET /socket.io/?EIO=4&transport=polling&t=Pp4vbar&sid=Wf61ukrwp0LR7-e4AAAB HTTP/1.1" 200 -
+2026-03-06 12:45:56,461 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:45:56] "GET /socket.io/?EIO=4&transport=polling&t=Pp4vbb0&sid=zR8o3bMV8iL6FxS9AAAD HTTP/1.1" 200 -
+2026-03-06 12:45:56,500 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:45:56] "GET /socket.io/?EIO=4&transport=polling&t=Pp4vbbp&sid=zR8o3bMV8iL6FxS9AAAD HTTP/1.1" 200 -
+2026-03-06 12:45:56,508 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:45:56] "POST /socket.io/?EIO=4&transport=polling&t=Pp4vbb2&sid=JMKhgCKrEfUUVZ1jAAAC HTTP/1.1" 200 -
+2026-03-06 12:45:56,577 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:45:56] "GET /socket.io/?EIO=4&transport=polling&t=Pp4vbcj&sid=JMKhgCKrEfUUVZ1jAAAC HTTP/1.1" 200 -
+2026-03-06 12:45:56,608 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:45:56] "GET /socket.io/?EIO=4&transport=polling&t=Pp4vbbs&sid=Wf61ukrwp0LR7-e4AAAB HTTP/1.1" 200 -
+2026-03-06 12:45:57,671 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:45:57] "GET /socket.io/?EIO=4&transport=polling&t=Pp4vbuM HTTP/1.1" 200 -
+2026-03-06 12:45:57,701 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:45:57] "POST /socket.io/?EIO=4&transport=polling&t=Pp4vbuj&sid=UxVo4T_xVibT2tROAAAI HTTP/1.1" 200 -
+2026-03-06 12:45:57,717 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:45:57] "GET /socket.io/?EIO=4&transport=polling&t=Pp4vbus&sid=UxVo4T_xVibT2tROAAAI HTTP/1.1" 200 -
+2026-03-06 12:45:57,787 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:45:57] "GET /socket.io/?EIO=4&transport=polling&t=Pp4vbvx&sid=UxVo4T_xVibT2tROAAAI HTTP/1.1" 200 -
+2026-03-06 12:46:31,717 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:46:31] "GET / HTTP/1.1" 200 -
+2026-03-06 12:46:32,663 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:46:32] "[36mGET /static/js/pro-dashboard.js HTTP/1.1[0m" 304 -
+2026-03-06 12:46:32,668 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:46:32] "[36mGET /static/css/pro-dashboard.css HTTP/1.1[0m" 304 -
+2026-03-06 12:46:33,029 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:46:33] "GET /socket.io/?EIO=4&transport=polling&t=Pp4vkV3 HTTP/1.1" 200 -
+2026-03-06 12:46:33,645 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:46:33] "[35m[1mGET /api/status HTTP/1.1[0m" 500 -
+2026-03-06 12:46:33,664 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:46:33] "POST /socket.io/?EIO=4&transport=polling&t=Pp4vkfd&sid=b5hs9wKDOnMDcoMDAAAK HTTP/1.1" 200 -
+2026-03-06 12:46:33,669 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:46:33] "GET /socket.io/?EIO=4&transport=polling&t=Pp4vkf_&sid=b5hs9wKDOnMDcoMDAAAK HTTP/1.1" 200 -
+2026-03-06 12:46:33,734 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:46:33] "GET /socket.io/?EIO=4&transport=polling&t=Pp4vkhZ&sid=b5hs9wKDOnMDcoMDAAAK HTTP/1.1" 200 -
+2026-03-06 12:49:57,237 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:49:57] "GET /socket.io/?EIO=4&transport=websocket&sid=l0sxTOWHhzs0cks7AAAA HTTP/1.1" 200 -
+2026-03-06 12:49:59,041 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:49:59] "GET /socket.io/?EIO=4&transport=websocket&sid=Wf61ukrwp0LR7-e4AAAB HTTP/1.1" 200 -
+2026-03-06 12:49:59,866 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:49:59] "GET /socket.io/?EIO=4&transport=websocket&sid=UxVo4T_xVibT2tROAAAI HTTP/1.1" 200 -
+2026-03-06 12:50:01,069 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:50:01] "GET /socket.io/?EIO=4&transport=websocket&sid=JMKhgCKrEfUUVZ1jAAAC HTTP/1.1" 200 -
+2026-03-06 12:50:02,340 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:50:02] "GET /socket.io/?EIO=4&transport=websocket&sid=zR8o3bMV8iL6FxS9AAAD HTTP/1.1" 200 -
+2026-03-06 12:50:06,887 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:50:06] "GET /socket.io/?EIO=4&transport=websocket&sid=b5hs9wKDOnMDcoMDAAAK HTTP/1.1" 200 -
+2026-03-06 12:50:06,972 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:50:06] "GET / HTTP/1.1" 200 -
+2026-03-06 12:50:07,144 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:50:07] "[36mGET /static/css/pro-dashboard.css HTTP/1.1[0m" 304 -
+2026-03-06 12:50:07,159 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:50:07] "[36mGET /static/js/pro-dashboard.js HTTP/1.1[0m" 304 -
+2026-03-06 12:50:07,325 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:50:07] "GET /socket.io/?EIO=4&transport=polling&t=Pp4wYr5 HTTP/1.1" 200 -
+2026-03-06 12:50:07,477 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:50:07] "[35m[1mGET /api/status HTTP/1.1[0m" 500 -
+2026-03-06 12:50:07,552 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:50:07] "POST /socket.io/?EIO=4&transport=polling&t=Pp4wYto&sid=-rfxqzsg6_z1r5zVAAAM HTTP/1.1" 200 -
+2026-03-06 12:50:07,554 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:50:07] "GET /socket.io/?EIO=4&transport=polling&t=Pp4wYtq&sid=-rfxqzsg6_z1r5zVAAAM HTTP/1.1" 200 -
+2026-03-06 12:50:07,601 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 12:50:07] "GET /socket.io/?EIO=4&transport=polling&t=Pp4wYvO&sid=-rfxqzsg6_z1r5zVAAAM HTTP/1.1" 200 -
+2026-03-06 13:04:27,165 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 13:04:27] "GET /socket.io/?EIO=4&transport=websocket&sid=-rfxqzsg6_z1r5zVAAAM HTTP/1.1" 200 -
+2026-03-06 14:04:28,004 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 14:04:28] "GET /socket.io/?EIO=4&transport=polling&t=Pp5BZqG HTTP/1.1" 200 -
+2026-03-06 14:04:28,255 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 14:04:28] "POST /socket.io/?EIO=4&transport=polling&t=Pp5BZvi&sid=vBlN9hoG6c_r5jyXAAAO HTTP/1.1" 200 -
+2026-03-06 14:04:28,290 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 14:04:28] "GET /socket.io/?EIO=4&transport=polling&t=Pp5BZvk&sid=vBlN9hoG6c_r5jyXAAAO HTTP/1.1" 200 -
+2026-03-06 14:04:43,501 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 14:04:43] "GET /socket.io/?EIO=4&transport=websocket&sid=vBlN9hoG6c_r5jyXAAAO HTTP/1.1" 200 -
+2026-03-06 14:04:43,856 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 14:04:43] "GET /socket.io/?EIO=4&transport=polling&t=Pp5BdkP HTTP/1.1" 200 -
+2026-03-06 14:04:43,892 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 14:04:43] "POST /socket.io/?EIO=4&transport=polling&t=Pp5BdlN&sid=GdSkM_JaxkgDPGsdAAAQ HTTP/1.1" 200 -
+2026-03-06 14:04:43,894 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 14:04:43] "GET /socket.io/?EIO=4&transport=polling&t=Pp5BdlP&sid=GdSkM_JaxkgDPGsdAAAQ HTTP/1.1" 200 -
+2026-03-06 14:04:43,920 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 14:04:43] "GET /socket.io/?EIO=4&transport=polling&t=Pp5Bdl-&sid=GdSkM_JaxkgDPGsdAAAQ HTTP/1.1" 200 -
+2026-03-06 15:33:11,617 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 15:33:11] "GET /socket.io/?EIO=4&transport=websocket&sid=GdSkM_JaxkgDPGsdAAAQ HTTP/1.1" 200 -
+2026-03-06 15:33:28,403 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 15:33:28] "GET /socket.io/?EIO=4&transport=polling&t=Pp5VuIz HTTP/1.1" 200 -
+2026-03-06 15:33:30,474 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 15:33:30] "POST /socket.io/?EIO=4&transport=polling&t=Pp5Vx_J&sid=_kJl89ni8LaTCnezAAAS HTTP/1.1" 200 -
+2026-03-06 15:33:30,550 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 15:33:30] "GET /socket.io/?EIO=4&transport=polling&t=Pp5Vx_L&sid=_kJl89ni8LaTCnezAAAS HTTP/1.1" 200 -
+2026-03-06 15:33:31,889 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 15:33:31] "GET /socket.io/?EIO=4&transport=polling&t=Pp5VyGs&sid=_kJl89ni8LaTCnezAAAS HTTP/1.1" 200 -
+2026-03-06 18:32:01,363 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 18:32:01] "GET /socket.io/?EIO=4&transport=websocket&sid=_kJl89ni8LaTCnezAAAS HTTP/1.1" 200 -
+2026-03-06 18:32:04,444 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 18:32:04] "GET /socket.io/?EIO=4&transport=polling&t=Pp68pgK HTTP/1.1" 200 -
+2026-03-06 18:32:06,095 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 18:32:06] "POST /socket.io/?EIO=4&transport=polling&t=Pp68q5J&sid=pXrHFb9yGmHllavgAAAU HTTP/1.1" 200 -
+2026-03-06 18:32:06,096 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 18:32:06] "GET /socket.io/?EIO=4&transport=polling&t=Pp68q5M&sid=pXrHFb9yGmHllavgAAAU HTTP/1.1" 200 -
+2026-03-06 18:32:06,945 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 18:32:06] "GET /socket.io/?EIO=4&transport=polling&t=Pp68qO3&sid=pXrHFb9yGmHllavgAAAU HTTP/1.1" 200 -
+2026-03-06 20:48:15,360 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 20:48:15] "GET /socket.io/?EIO=4&transport=websocket&sid=pXrHFb9yGmHllavgAAAU HTTP/1.1" 200 -
+2026-03-06 20:48:19,855 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 20:48:19] "GET /socket.io/?EIO=4&transport=polling&t=Pp6d_Hc HTTP/1.1" 200 -
+2026-03-06 20:48:21,264 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 20:48:21] "POST /socket.io/?EIO=4&transport=polling&t=Pp6d_wG&sid=mDdPX8ElBS9NNfLkAAAW HTTP/1.1" 200 -
+2026-03-06 20:48:21,443 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 20:48:21] "GET /socket.io/?EIO=4&transport=polling&t=Pp6d_wI&sid=mDdPX8ElBS9NNfLkAAAW HTTP/1.1" 200 -
+2026-03-06 20:48:21,786 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 20:48:21] "GET /socket.io/?EIO=4&transport=polling&t=Pp6e0GO&sid=mDdPX8ElBS9NNfLkAAAW HTTP/1.1" 200 -
+2026-03-06 21:11:17,265 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 21:11:17] "GET /socket.io/?EIO=4&transport=websocket&sid=mDdPX8ElBS9NNfLkAAAW HTTP/1.1" 200 -
+2026-03-06 21:55:48,686 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 21:55:48] "GET /socket.io/?EIO=4&transport=polling&t=Pp6tSJU HTTP/1.1" 200 -
+2026-03-06 21:55:48,785 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 21:55:48] "POST /socket.io/?EIO=4&transport=polling&t=Pp6tSLL&sid=eTfexeQQQ0A-bPLQAAAY HTTP/1.1" 200 -
+2026-03-06 21:55:48,785 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 21:55:48] "GET /socket.io/?EIO=4&transport=polling&t=Pp6tSLN&sid=eTfexeQQQ0A-bPLQAAAY HTTP/1.1" 200 -
+2026-03-06 21:55:48,830 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 21:55:48] "GET /socket.io/?EIO=4&transport=polling&t=Pp6tSN6&sid=eTfexeQQQ0A-bPLQAAAY HTTP/1.1" 200 -
+2026-03-06 22:03:53,675 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ADMIN\\Casino\\casino_bot\\core\\betting_engine.py', reloading
+2026-03-06 22:03:53,912 - werkzeug - INFO -  * Restarting with stat
+2026-03-06 22:03:57,578 - werkzeug - WARNING -  * Debugger is active!
+2026-03-06 22:03:57,587 - werkzeug - INFO -  * Debugger PIN: 703-907-628
+2026-03-06 22:03:57,698 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 22:03:57] "GET /socket.io/?EIO=4&transport=polling&t=Pp6vJ2C HTTP/1.1" 200 -
+2026-03-06 22:03:57,921 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 22:03:57] "POST /socket.io/?EIO=4&transport=polling&t=Pp6vJlY&sid=BxqJlCO4elLZCDS9AAAA HTTP/1.1" 200 -
+2026-03-06 22:03:57,921 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 22:03:57] "GET /socket.io/?EIO=4&transport=polling&t=Pp6vJlZ&sid=BxqJlCO4elLZCDS9AAAA HTTP/1.1" 200 -
+2026-03-06 22:03:58,021 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 22:03:58] "GET /socket.io/?EIO=4&transport=polling&t=Pp6vJnx&sid=BxqJlCO4elLZCDS9AAAA HTTP/1.1" 200 -
+2026-03-06 22:04:00,722 - werkzeug - INFO -  * Detected change in 'C:\\Users\\ADMIN\\Casino\\casino_bot\\core\\betting_bot.py', reloading
+2026-03-06 22:04:00,944 - werkzeug - INFO -  * Restarting with stat
+2026-03-06 22:04:04,740 - werkzeug - WARNING -  * Debugger is active!
+2026-03-06 22:04:04,760 - werkzeug - INFO -  * Debugger PIN: 703-907-628
+2026-03-06 22:04:04,801 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 22:04:04] "GET /socket.io/?EIO=4&transport=polling&t=Pp6vKmh HTTP/1.1" 200 -
+2026-03-06 22:04:04,874 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 22:04:04] "GET /socket.io/?EIO=4&transport=polling&t=Pp6vLTB&sid=XBOa4qj4SZcabyCRAAAA HTTP/1.1" 200 -
+2026-03-06 22:04:04,875 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 22:04:04] "POST /socket.io/?EIO=4&transport=polling&t=Pp6vLT9&sid=XBOa4qj4SZcabyCRAAAA HTTP/1.1" 200 -
+2026-03-06 22:07:08,072 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 22:07:08] "POST /api/stop HTTP/1.1" 200 -
+2026-03-06 22:07:24,855 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 22:07:24] "POST /api/stop HTTP/1.1" 200 -
+2026-03-06 22:07:24,894 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 22:07:24] "POST /api/start HTTP/1.1" 200 -
+2026-03-06 23:01:40,005 - werkzeug - INFO - 127.0.0.1 - - [06/Mar/2026 23:01:40] "GET /socket.io/?EIO=4&transport=websocket&sid=XBOa4qj4SZcabyCRAAAA HTTP/1.1" 200 -
+2026-03-07 02:01:43,046 - werkzeug - INFO - 127.0.0.1 - - [07/Mar/2026 02:01:43] "GET /socket.io/?EIO=4&transport=polling&t=Pp7lkLw HTTP/1.1" 200 -
+2026-03-07 02:01:43,811 - werkzeug - INFO - 127.0.0.1 - - [07/Mar/2026 02:01:43] "POST /socket.io/?EIO=4&transport=polling&t=Pp7lkXz&sid=aVZTeNtT05f6LI4aAAAC HTTP/1.1" 200 -
+2026-03-07 02:01:44,101 - werkzeug - INFO - 127.0.0.1 - - [07/Mar/2026 02:01:44] "GET /socket.io/?EIO=4&transport=polling&t=Pp7lkY0&sid=aVZTeNtT05f6LI4aAAAC HTTP/1.1" 200 -
+2026-03-07 02:01:44,484 - werkzeug - INFO - 127.0.0.1 - - [07/Mar/2026 02:01:44] "GET /socket.io/?EIO=4&transport=polling&t=Pp7lkn0&sid=aVZTeNtT05f6LI4aAAAC HTTP/1.1" 200 -
+2026-03-07 02:01:58,591 - werkzeug - INFO - 127.0.0.1 - - [07/Mar/2026 02:01:58] "GET /socket.io/?EIO=4&transport=websocket&sid=aVZTeNtT05f6LI4aAAAC HTTP/1.1" 200 -
+2026-03-07 04:33:14,708 - werkzeug - INFO - 127.0.0.1 - - [07/Mar/2026 04:33:14] "GET /socket.io/?EIO=4&transport=polling&t=Pp8IQ6_ HTTP/1.1" 200 -
+2026-03-07 04:33:18,178 - werkzeug - INFO - 127.0.0.1 - - [07/Mar/2026 04:33:18] "POST /socket.io/?EIO=4&transport=polling&t=Pp8IQNS&sid=BGEFyxF2na_GDggoAAAE HTTP/1.1" 200 -
+2026-03-07 04:33:29,537 - werkzeug - INFO - 127.0.0.1 - - [07/Mar/2026 04:33:29] "GET /socket.io/?EIO=4&transport=polling&t=Pp8IQNU&sid=BGEFyxF2na_GDggoAAAE HTTP/1.1" 200 -
+2026-03-07 04:33:33,860 - werkzeug - INFO - 127.0.0.1 - - [07/Mar/2026 04:33:33] "GET /socket.io/?EIO=4&transport=polling&t=Pp8ITs6&sid=BGEFyxF2na_GDggoAAAE HTTP/1.1" 200 -
+2026-03-07 06:17:19,444 - werkzeug - INFO - 127.0.0.1 - - [07/Mar/2026 06:17:19] "GET /socket.io/?EIO=4&transport=websocket&sid=BGEFyxF2na_GDggoAAAE HTTP/1.1" 200 -
+2026-03-07 07:17:19,724 - werkzeug - INFO - 127.0.0.1 - - [07/Mar/2026 07:17:19] "GET /socket.io/?EIO=4&transport=polling&t=Pp8tzgQ HTTP/1.1" 200 -
+2026-03-07 07:17:21,851 - werkzeug - INFO - 127.0.0.1 - - [07/Mar/2026 07:17:21] "GET /socket.io/?EIO=4&transport=polling&t=Pp8tzhu&sid=Ku32BOmAh1Phb6i6AAAG HTTP/1.1" 200 -
+2026-03-07 07:17:22,012 - werkzeug - INFO - 127.0.0.1 - - [07/Mar/2026 07:17:22] "POST /socket.io/?EIO=4&transport=polling&t=Pp8tzht&sid=Ku32BOmAh1Phb6i6AAAG HTTP/1.1" 200 -
+2026-03-07 09:37:25,588 - werkzeug - INFO - 127.0.0.1 - - [07/Mar/2026 09:37:25] "GET /socket.io/?EIO=4&transport=websocket&sid=Ku32BOmAh1Phb6i6AAAG HTTP/1.1" 200 -
+2026-03-07 09:37:30,245 - werkzeug - INFO - 127.0.0.1 - - [07/Mar/2026 09:37:30] "GET /socket.io/?EIO=4&transport=polling&t=Pp9O2Qn HTTP/1.1" 200 -
+2026-03-07 09:37:33,372 - werkzeug - INFO - 127.0.0.1 - - [07/Mar/2026 09:37:33] "POST /socket.io/?EIO=4&transport=polling&t=Pp9O3JX&sid=lRIwsrqxBYo5eQQlAAAI HTTP/1.1" 200 -
+2026-03-07 09:37:33,374 - werkzeug - INFO - 127.0.0.1 - - [07/Mar/2026 09:37:33] "GET /socket.io/?EIO=4&transport=polling&t=Pp9O3JX.0&sid=lRIwsrqxBYo5eQQlAAAI HTTP/1.1" 200 -
+2026-03-07 09:39:28,713 - werkzeug - INFO - 127.0.0.1 - - [07/Mar/2026 09:39:28] "GET /socket.io/?EIO=4&transport=websocket&sid=lRIwsrqxBYo5eQQlAAAI HTTP/1.1" 200 -
+2026-03-07 09:46:54,192 - werkzeug - INFO - 192.168.100.52 - - [07/Mar/2026 09:46:54] "GET / HTTP/1.1" 200 -
+2026-03-07 09:47:05,072 - werkzeug - INFO - 192.168.100.52 - - [07/Mar/2026 09:47:05] "[31m[1mGET / HTTP/1.1[0m" 400 -
+2026-03-07 09:47:05,078 - werkzeug - INFO - 192.168.100.52 - - [07/Mar/2026 09:47:05] "[33mGET /loginMsg.js HTTP/1.1[0m" 404 -
+2026-03-07 09:47:05,083 - werkzeug - INFO - 192.168.100.52 - - [07/Mar/2026 09:47:05] "[33mGET /cgi/get.cgi?cmd=home_login HTTP/1.1[0m" 404 -
+2026-03-07 09:47:10,028 - werkzeug - INFO - 192.168.100.52 - - [07/Mar/2026 09:47:10] "[33mPOST /boaform/formTracert HTTP/1.1[0m" 404 -

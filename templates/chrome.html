@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrome Betika Bot - Real Browser Automation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    
+    <style>
+        :root {
+            --chrome-gradient: linear-gradient(135deg, #4285f4 0%, #34a853 25%, #fbbc05 50%, #ea4335 75%, #4285f4 100%);
+            --dark-bg: #0a0a0a;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --chrome-blue: #4285f4;
+            --chrome-green: #34a853;
+            --chrome-yellow: #fbbc05;
+            --chrome-red: #ea4335;
+        }
+
+        body {
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(66, 133, 244, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(52, 168, 83, 0.1) 0%, transparent 50%);
+        }
+
+        .chrome-header {
+            background: var(--chrome-gradient);
+            padding: 1.5rem 0;
+            box-shadow: 0 10px 30px rgba(66, 133, 244, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chrome-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .chrome-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chrome-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--chrome-gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .chrome-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .chrome-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(66, 133, 244, 0.3);
+            border-color: var(--chrome-blue);
+        }
+
+        .browser-icon {
+            font-size: 3rem;
+            background: var(--chrome-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        .status-active {
+            background: var(--chrome-green);
+            box-shadow: 0 0 20px var(--chrome-green);
+        }
+
+        .status-inactive {
+            background: var(--chrome-red);
+            box-shadow: 0 0 20px var(--chrome-red);
+        }
+
+        .status-warning {
+            background: var(--chrome-yellow);
+            box-shadow: 0 0 20px var(--chrome-yellow);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+        }
+
+        .chrome-button {
+            background: var(--chrome-gradient);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chrome-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.3s ease;
+        }
+
+        .chrome-button:hover::before {
+            left: 100%;
+        }
+
+        .chrome-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(66, 133, 244, 0.5);
+        }
+
+        .browser-metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .browser-metric:last-child {
+            border-bottom: none;
+        }
+
+        .metric-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--chrome-blue);
+        }
+
+        .metric-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .automation-feature {
+            background: rgba(66, 133, 244, 0.1);
+            border: 1px solid var(--chrome-blue);
+            border-radius: 10px;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .automation-feature:hover {
+            background: rgba(66, 133, 244, 0.2);
+            transform: translateX(5px);
+        }
+
+        .screenshot-preview {
+            max-width: 100%;
+            border-radius: 10px;
+            border: 2px solid var(--chrome-blue);
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .login-form {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .betting-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .bet-button {
+            background: linear-gradient(135deg, var(--chrome-blue), var(--chrome-green));
+            border: none;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .bet-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(66, 133, 244, 0.4);
+        }
+
+        .bet-button.red {
+            background: linear-gradient(135deg, #ea4335, #d93025);
+        }
+
+        .bet-button.black {
+            background: linear-gradient(135deg, #202124, #3c4043);
+        }
+
+        .bet-button.green {
+            background: linear-gradient(135deg, #34a853, #188038);
+        }
+
+        .url-display {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 0.75rem;
+            font-family: monospace;
+            font-size: 0.9rem;
+            word-break: break-all;
+            margin-top: 0.5rem;
+        }
+
+        .performance-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .performance-fill {
+            height: 100%;
+            background: var(--chrome-gradient);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .loading-spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-top: 2px solid var(--chrome-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Chrome Header -->
+    <header class="chrome-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="mb-0">
+                        <i class="fab fa-chrome me-3 browser-icon"></i>
+                        Chrome Betika Bot
+                    </h1>
+                    <p class="mb-0 opacity-75">Real Browser Automation</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="d-inline-block me-3">
+                        <span class="status-indicator" id="chromeStatusIndicator"></span>
+                        <span id="chromeStatusText">Initializing...</span>
+                    </div>
+                    <button class="chrome-button" id="startChromeBtn" onclick="toggleChromeBot()">
+                        <i class="fas fa-play me-2"></i>Start Chrome
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <!-- Login Section -->
+        <div class="row mb-4" id="loginSection">
+            <div class="col-md-6 mx-auto">
+                <div class="chrome-card">
+                    <h3 class="mb-4">
+                        <i class="fas fa-sign-in-alt me-2"></i>
+                        Betika Login
+                    </h3>
+                    
+                    <div class="login-form">
+                        <div class="mb-3">
+                            <label class="form-label">Username</label>
+                            <input type="text" class="form-control bg-dark text-white border-secondary" id="chromeUsername" placeholder="Enter Betika username">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control bg-dark text-white border-secondary" id="chromePassword" placeholder="Enter Betika password">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="headlessMode">
+                                <label class="form-check-label" for="headlessMode">
+                                    Headless Mode (no browser window)
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button class="chrome-button w-100" onclick="loginToBetika()">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login to Betika
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Browser Status -->
+        <div class="row mb-4" id="browserStatus" style="display: none;">
+            <div class="col-md-6">
+                <div class="chrome-card">
+                    <h3 class="mb-4">
+                        <i class="fas fa-globe me-2"></i>
+                        Browser Status
+                    </h3>
+                    
+                    <div class="browser-metric">
+                        <span class="metric-label">Browser Status</span>
+                        <span class="metric-value" id="browserStatus">Inactive</span>
+                    </div>
+                    
+                    <div class="browser-metric">
+                        <span class="metric-label">Login Status</span>
+                        <span class="metric-value" id="loginStatus">Logged Out</span>
+                    </div>
+                    
+                    <div class="browser-metric">
+                        <span class="metric-label">Current URL</span>
+                        <div class="url-display" id="currentUrl">Not available</div>
+                    </div>
+                    
+                    <div class="browser-metric">
+                        <span class="metric-label">Response Time</span>
+                        <span class="metric-value" id="responseTime">0ms</span>
+                    </div>
+                    
+                    <div class="browser-metric">
+                        <span class="metric-label">Bet Placements</span>
+                        <span class="metric-value" id="betPlacements">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="chrome-card">
+                    <h3 class="mb-4">
+                        <i class="fas fa-cogs me-2"></i>
+                        Automation Features
+                    </h3>
+                    
+                    <div class="automation-feature">
+                        <i class="fas fa-chrome me-2"></i>
+                        Real Browser Automation
+                    </div>
+                    
+                    <div class="automation-feature">
+                        <i class="fas fa-robot me-2"></i>
+                        Chrome WebDriver Control
+                    </div>
+                    
+                    <div class="automation-feature">
+                        <i class="fas fa-camera me-2"></i>
+                        Screenshot Capability
+                    </div>
+                    
+                    <div class="automation-feature">
+                        <i class="fas fa-user me-2"></i>
+                        Human-Like Behavior
+                    </div>
+                    
+                    <div class="automation-feature">
+                        <i class="fas fa-hand-pointer me-2"></i>
+                        Direct Bet Placement
+                    </div>
+                    
+                    <div class="automation-feature">
+                        <i class="fas fa-chart-line me-2"></i>
+                        Real-Time Monitoring
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Betting Controls -->
+        <div class="row mb-4" id="bettingControls" style="display: none;">
+            <div class="col-12">
+                <div class="chrome-card">
+                    <h3 class="mb-4">
+                        <i class="fas fa-coins me-2"></i>
+                        Betting Controls
+                    </h3>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Stake Amount (KSh)</label>
+                                <input type="number" class="form-control bg-dark text-white border-secondary" id="chromeStake" value="100" min="10" max="10000">
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                <label class="form-label">Quick Bet</label>
+                                <div class="betting-controls">
+                                    <button class="bet-button red" onclick="placeChromeBet('red')">
+                                        <i class="fas fa-circle me-2"></i>Red
+                                    </button>
+                                    <button class="bet-button black" onclick="placeChromeBet('black')">
+                                        <i class="fas fa-circle me-2"></i>Black
+                                    </button>
+                                    <button class="bet-button green" onclick="placeChromeBet('green')">
+                                        <i class="fas fa-circle me-2"></i>Green
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <button class="chrome-button w-100" onclick="getChromeBalance()">
+                                <i class="fas fa-wallet me-2"></i>Get Balance
+                            </button>
+                        </div>
+                        <div class="col-md-4">
+                            <button class="chrome-button w-100" onclick="takeChromeScreenshot()">
+                                <i class="fas fa-camera me-2"></i>Screenshot
+                            </button>
+                        </div>
+                        <div class="col-md-4">
+                            <button class="chrome-button w-100" onclick="getPageInfo()">
+                                <i class="fas fa-info-circle me-2"></i>Page Info
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manual Controls -->
+        <div class="row mb-4" id="manualControls" style="display: none;">
+            <div class="col-md-6">
+                <div class="chrome-card">
+                    <h3 class="mb-4">
+                        <i class="fas fa-gamepad me-2"></i>
+                        Manual Controls
+                    </h3>
+                    
+                    <div class="d-grid gap-2">
+                        <button class="chrome-button" onclick="pauseChromeBot()">
+                            <i class="fas fa-pause me-2"></i>Pause Bot
+                        </button>
+                        <button class="chrome-button" onclick="resumeChromeBot()">
+                            <i class="fas fa-play me-2"></i>Resume Bot
+                        </button>
+                        <button class="btn btn-danger" onclick="stopChromeBot()">
+                            <i class="fas fa-stop me-2"></i>Stop Bot
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="chrome-card">
+                    <h3 class="mb-4">
+                        <i class="fas fa-link me-2"></i>
+                        Navigation
+                    </h3>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Navigate to URL</label>
+                        <div class="input-group">
+                            <input type="url" class="form-control bg-dark text-white border-secondary" id="navigateUrl" placeholder="https://www.betika.com">
+                            <button class="chrome-button" onclick="navigateToUrl()">Go</button>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button class="chrome-button" onclick="navigateToCasino()">
+                            <i class="fas fa-dice me-2"></i>Go to Casino
+                        </button>
+                        <button class="chrome-button" onclick="navigateToRoulette()">
+                            <i class="fas fa-circle-notch me-2"></i>Go to Roulette
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screenshot Preview -->
+        <div class="row" id="screenshotSection" style="display: none;">
+            <div class="col-12">
+                <div class="chrome-card">
+                    <h3 class="mb-4">
+                        <i class="fas fa-camera me-2"></i>
+                        Latest Screenshot
+                    </h3>
+                    
+                    <img id="screenshotImage" class="screenshot-preview" alt="Browser Screenshot">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Socket connection
+        const socket = io();
+        let chromeRunning = false;
+        let chromeLoggedIn = false;
+
+        // Socket events
+        socket.on('connect', () => {
+            console.log('Connected to Chrome Bot');
+            updateChromeStatus('Connected', false);
+        });
+
+        socket.on('chrome_update', (data) => {
+            updateChromeDisplay(data);
+        });
+
+        socket.on('chrome_status_update', (data) => {
+            updateChromeStatusDisplay(data);
+        });
+
+        socket.on('chrome_screenshot_result', (data) => {
+            if (data.success && data.filename) {
+                showScreenshot(data.filename);
+            }
+        });
+
+        socket.on('chrome_bet_result', (data) => {
+            showNotification(data.message, data.success ? 'success' : 'danger');
+        });
+
+        // Update functions
+        function updateChromeDisplay(data) {
+            // Update browser status
+            const browserStatus = data.browser_active ? 'Active' : 'Inactive';
+            document.getElementById('browserStatus').textContent = browserStatus;
+            
+            // Update login status
+            const loginStatus = data.logged_in ? 'Logged In' : 'Logged Out';
+            document.getElementById('loginStatus').textContent = loginStatus;
+            
+            // Update URL
+            if (data.current_page && data.current_page.url) {
+                document.getElementById('currentUrl').textContent = data.current_page.url;
+            }
+            
+            // Update metrics
+            document.getElementById('responseTime').textContent = (data.betting_metrics.chrome_response_time * 1000).toFixed(1) + 'ms';
+            document.getElementById('betPlacements').textContent = data.betting_metrics.total_bets_placed.toLocaleString();
+            
+            // Show/hide sections based on status
+            if (data.browser_active) {
+                document.getElementById('browserStatus').style.display = 'block';
+                document.getElementById('bettingControls').style.display = data.logged_in ? 'block' : 'none';
+                document.getElementById('manualControls').style.display = 'block';
+            }
+            
+            // Update status indicator
+            if (data.browser_active && data.logged_in) {
+                updateChromeStatus('Running', true);
+            } else if (data.browser_active) {
+                updateChromeStatus('Browser Active', false);
+            } else {
+                updateChromeStatus('Inactive', false);
+            }
+        }
+
+        function updateChromeStatus(text, active) {
+            document.getElementById('chromeStatusText').textContent = text;
+            const indicator = document.getElementById('chromeStatusIndicator');
+            indicator.className = 'status-indicator ' + (active ? 'status-active' : 'status-inactive');
+        }
+
+        function updateChromeStatusDisplay(data) {
+            if (data.running) {
+                updateChromeStatus('Running', true);
+                chromeRunning = true;
+            } else {
+                updateChromeStatus('Stopped', false);
+                chromeRunning = false;
+            }
+        }
+
+        // Control functions
+        function toggleChromeBot() {
+            const btn = document.getElementById('startChromeBtn');
+            
+            if (!chromeRunning) {
+                startChromeBot();
+            } else {
+                stopChromeBot();
+            }
+        }
+
+        function startChromeBot() {
+            const username = document.getElementById('chromeUsername').value;
+            const password = document.getElementById('chromePassword').value;
+            const headless = document.getElementById('headlessMode').checked;
+            
+            fetch('/api/chrome/start', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password, headless })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    chromeRunning = true;
+                    btn.innerHTML = '<i class="fas fa-stop me-2"></i>Stop Chrome';
+                    btn.classList.remove('chrome-button');
+                    btn.classList.add('btn-danger');
+                    updateChromeStatus('Starting...', false);
+                    
+                    // Show browser status section
+                    document.getElementById('browserStatus').style.display = 'block';
+                    document.getElementById('loginSection').style.display = 'none';
+                    
+                    showNotification('Chrome bot starting...', 'info');
+                } else {
+                    showNotification(data.message, 'danger');
+                }
+            });
+        }
+
+        function loginToBetika() {
+            const username = document.getElementById('chromeUsername').value;
+            const password = document.getElementById('chromePassword').value;
+            
+            if (!username || !password) {
+                showNotification('Please enter username and password', 'warning');
+                return;
+            }
+            
+            fetch('/api/chrome/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    chromeLoggedIn = true;
+                    showNotification('Successfully logged in to Betika', 'success');
+                    document.getElementById('bettingControls').style.display = 'block';
+                } else {
+                    showNotification(data.message, 'danger');
+                }
+            });
+        }
+
+        function placeChromeBet(target) {
+            const stake = parseFloat(document.getElementById('chromeStake').value) || 100;
+            
+            fetch('/api/chrome/bet', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ target, stake })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    showNotification(`Bet placed: ${stake} KSh on ${target}`, 'success');
+                } else {
+                    showNotification(data.message, 'danger');
+                }
+            });
+        }
+
+        function getChromeBalance() {
+            fetch('/api/chrome/balance')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        showNotification(`Balance: ${data.balance} KSh`, 'success');
+                    } else {
+                        showNotification(data.message, 'danger');
+                    }
+                });
+        }
+
+        function takeChromeScreenshot() {
+            fetch('/api/chrome/screenshot', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        showNotification('Screenshot taken', 'success');
+                    } else {
+                        showNotification(data.message, 'danger');
+                    }
+                });
+        }
+
+        function getPageInfo() {
+            fetch('/api/chrome/page_info')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        showNotification(`Page: ${data.title} (${data.url.length} chars)`, 'info');
+                    } else {
+                        showNotification(data.message, 'danger');
+                    }
+                });
+        }
+
+        function navigateToUrl() {
+            const url = document.getElementById('navigateUrl').value;
+            
+            if (!url) {
+                showNotification('Please enter a URL', 'warning');
+                return;
+            }
+            
+            fetch('/api/chrome/navigate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ url })
+            })
+            .then(response => response.json())
+            .then(data => {
+                showNotification(data.message, data.success ? 'success' : 'danger');
+            });
+        }
+
+        function navigateToCasino() {
+            navigateToUrl('https://www.betika.com/casino');
+        }
+
+        function navigateToRoulette() {
+            navigateToUrl('https://www.betika.com/casino/roulette');
+        }
+
+        function pauseChromeBot() {
+            fetch('/api/chrome/pause', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    showNotification(data.message, data.success ? 'success' : 'danger');
+                });
+        }
+
+        function resumeChromeBot() {
+            fetch('/api/chrome/resume', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    showNotification(data.message, data.success ? 'success' : 'danger');
+                });
+        }
+
+        function stopChromeBot() {
+            fetch('/api/chrome/stop', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        chromeRunning = false;
+                        chromeLoggedIn = false;
+                        
+                        const btn = document.getElementById('startChromeBtn');
+                        btn.innerHTML = '<i class="fas fa-play me-2"></i>Start Chrome';
+                        btn.classList.remove('btn-danger');
+                        btn.classList.add('chrome-button');
+                        
+                        // Hide sections
+                        document.getElementById('browserStatus').style.display = 'none';
+                        document.getElementById('bettingControls').style.display = 'none';
+                        document.getElementById('manualControls').style.display = 'none';
+                        document.getElementById('loginSection').style.display = 'block';
+                        
+                        updateChromeStatus('Stopped', false);
+                        showNotification('Chrome bot stopped', 'info');
+                    } else {
+                        showNotification(data.message, 'danger');
+                    }
+                });
+        }
+
+        function showScreenshot(filename) {
+            const img = document.getElementById('screenshotImage');
+            img.src = filename;
+            img.style.display = 'block';
+            document.getElementById('screenshotSection').style.display = 'block';
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type} position-fixed top-0 end-0 m-3`;
+            notification.style.zIndex = '9999';
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load initial status
+            fetch('/api/chrome/status')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.chrome_status) {
+                        updateChromeDisplay({
+                            browser_active: data.chrome_status.chrome_status.driver_active,
+                            logged_in: data.chrome_status.logged_in,
+                            current_page: { url: data.chrome_status.chrome_status.current_url },
+                            betting_metrics: data.chrome_metrics || { chrome_response_time: 0, total_bets_placed: 0 }
+                        });
+                    }
+                });
+        });
+    </script>
+</body>
+</html>

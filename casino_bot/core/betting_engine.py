@@ -3,7 +3,7 @@ Betting Engine Module
 Handles automatic bet placement and result processing
 """
 
-from typing import Optional, Tuple
+from typing import Optional, Tuple, Dict, Any
 from dataclasses import dataclass
 from ..utils.result_collector import ResultType
 from ..controllers.stake_controller import StakeController
@@ -113,6 +113,70 @@ class BettingEngine:
         """Get current timestamp string"""
         from datetime import datetime
         return datetime.now().strftime("%H:%M:%S")
+    
+    def process_result_simple(self, won: bool) -> Optional[BetResult]:
+        """Simplified result processing for compatibility"""
+        if not self.active_bet:
+            return None
+        
+        stake, target = self.active_bet
+        profit = stake if won else -stake
+        
+        bet_result = BetResult(
+            stake=stake,
+            target=target,
+            actual_result=target if won else (ResultType.ODD if target == ResultType.EVEN else ResultType.EVEN),
+            won=won,
+            profit=profit,
+            timestamp=self._get_timestamp()
+        )
+        
+        self.bet_history.append(bet_result)
+        self.total_profit += profit
+        
+        # Handle stake adjustments
+        if won:
+            self.stake_controller.handle_win()
+            print(f"🎉 BET WON! +{stake} {self.stake_controller.currency}")
+        else:
+            self.stake_controller.handle_loss()
+            print(f"😞 BET LOST! -{stake} {self.stake_controller.currency}")
+        
+        # Clear active bet
+        self.active_bet = None
+        
+        return bet_result
+    
+    def get_active_bet_info(self) -> Optional[Dict[str, Any]]:
+        """Get detailed information about the current active bet"""
+        if self.active_bet is None:
+            return None
+        
+        stake, target = self.active_bet
+        return {
+            'stake': stake,
+            'target': target.value if hasattr(target, 'value') else str(target),
+            'currency': self.stake_controller.currency,
+            'potential_profit': stake,
+            'risk_level': self.stake_controller.get_risk_level()
+        }
+    
+    def place_bet_simple(self, stake: int, target: str) -> bool:
+        """Simplified bet placement for compatibility"""
+        try:
+            # Convert string target to ResultType if needed
+            if isinstance(target, str):
+                target_lower = target.lower()
+                if target_lower in ['red', 'black', 'odd', 'even']:
+                    target = ResultType(target_lower)
+                else:
+                    print(f"❌ Unknown bet target: {target}")
+                    return False
+            
+            return self.place_bet(target)
+        except Exception as e:
+            print(f"❌ Error in place_bet_simple: {e}")
+            return False
     
     def simulate_game_result(self) -> ResultType:
         """Simulate a random game result for testing"""
