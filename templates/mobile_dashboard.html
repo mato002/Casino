@@ -1,0 +1,604 @@
+{% extends "layout.html" %}
+
+{% block title %}Mobile Dashboard | Betika Pro{% endblock %}
+
+{% block header %}
+<!-- Mobile-optimized header -->
+<nav class="navbar navbar-dark bg-dark fixed-top">
+    <div class="container-fluid">
+        <button class="btn btn-outline-light btn-sm" onclick="toggleSidebar()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="navbar-brand mx-auto">
+            <i class="fas fa-chart-line text-success me-2"></i>
+            <span class="brand-text">BETIKA PRO</span>
+            <span class="badge bg-success ms-2">LIVE</span>
+        </div>
+        <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="botToggle">
+            <label class="form-check-label" for="botToggle">
+                <span id="botStatus" class="status-text">OFFLINE</span>
+            </label>
+        </div>
+    </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid mobile-container">
+    <!-- Quick Stats -->
+    <div class="row mb-4">
+        <div class="col-6 mb-3">
+            <div class="mobile-stat-card bg-success bg-gradient">
+                <div class="mobile-stat-content">
+                    <i class="fas fa-trophy mobile-stat-icon"></i>
+                    <div class="mobile-stat-info">
+                        <small>Profit</small>
+                        <div class="mobile-stat-value" id="mobileProfit">+0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 mb-3">
+            <div class="mobile-stat-card bg-info bg-gradient">
+                <div class="mobile-stat-content">
+                    <i class="fas fa-chart-line mobile-stat-icon"></i>
+                    <div class="mobile-stat-info">
+                        <small>Win Rate</small>
+                        <div class="mobile-stat-value" id="mobileWinRate">0%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 mb-3">
+            <div class="mobile-stat-card bg-warning bg-gradient">
+                <div class="mobile-stat-content">
+                    <i class="fas fa-coins mobile-stat-icon"></i>
+                    <div class="mobile-stat-info">
+                        <small>Stake</small>
+                        <div class="mobile-stat-value" id="mobileStake">10</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 mb-3">
+            <div class="mobile-stat-card bg-danger bg-gradient">
+                <div class="mobile-stat-content">
+                    <i class="fas fa-fire mobile-stat-icon"></i>
+                    <div class="mobile-stat-info">
+                        <small>Patterns</small>
+                        <div class="mobile-stat-value" id="mobilePatterns">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Current Bet Card -->
+    <div class="mobile-card mb-4">
+        <div class="mobile-card-header">
+            <h5><i class="fas fa-dice-d20 me-2"></i>Current Bet</h5>
+        </div>
+        <div class="mobile-card-body">
+            <div id="mobileCurrentBet">
+                <div class="text-center text-muted py-3">
+                    <i class="fas fa-pause-circle fa-2x mb-2"></i>
+                    <p class="mb-0">No active bet</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Results -->
+    <div class="mobile-card mb-4">
+        <div class="mobile-card-header">
+            <h5><i class="fas fa-dice me-2"></i>Live Results</h5>
+            <span class="badge bg-primary" id="mobileResultCount">0</span>
+        </div>
+        <div class="mobile-card-body">
+            <div class="mobile-results-grid" id="mobileResultsGrid">
+                <div class="text-center text-muted py-4">
+                    <i class="fas fa-spinner fa-spin fa-2x mb-2"></i>
+                    <p class="mb-0">Waiting for results...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="mobile-card mb-4">
+        <div class="mobile-card-header">
+            <h5><i class="fas fa-gamepad me-2"></i>Quick Actions</h5>
+        </div>
+        <div class="mobile-card-body">
+            <div class="mobile-actions">
+                <div class="mobile-action-group mb-3">
+                    <label class="mobile-label">Add Result</label>
+                    <div class="mobile-result-buttons">
+                        <button class="mobile-btn mobile-btn-red" onclick="addMobileResult('red')">
+                            <i class="fas fa-square"></i> Red
+                        </button>
+                        <button class="mobile-btn mobile-btn-black" onclick="addMobileResult('black')">
+                            <i class="fas fa-square"></i> Black
+                        </button>
+                        <button class="mobile-btn mobile-btn-zero" onclick="addMobileResult('zero')">
+                            <i class="fas fa-circle"></i> Zero
+                        </button>
+                    </div>
+                </div>
+                <div class="mobile-action-group">
+                    <input type="number" class="mobile-input" 
+                           id="mobileNumber" min="0" max="36" placeholder="Number (0-36)">
+                    <button class="mobile-btn mobile-btn-primary w-100 mt-2" onclick="submitMobileResult()">
+                        <i class="fas fa-plus me-1"></i>Add Result
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="mobile-card">
+        <div class="mobile-card-header">
+            <h5><i class="fas fa-history me-2"></i>Recent Activity</h5>
+        </div>
+        <div class="mobile-card-body">
+            <div id="mobileActivity">
+                <div class="text-center text-muted py-3">
+                    <p class="mb-0">No recent activity</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.mobile-container {
+    padding: 10px;
+}
+
+.mobile-stat-card {
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.mobile-stat-content {
+    display: flex;
+    align-items: center;
+}
+
+.mobile-stat-icon {
+    font-size: 1.5rem;
+    margin-right: 12px;
+    opacity: 0.8;
+}
+
+.mobile-stat-info {
+    flex: 1;
+}
+
+.mobile-stat-info small {
+    display: block;
+    font-size: 0.75rem;
+    opacity: 0.8;
+    margin-bottom: 2px;
+}
+
+.mobile-stat-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.mobile-card {
+    background: rgba(33, 37, 41, 0.9);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.mobile-card-header {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mobile-card-header h5 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.mobile-card-body {
+    padding: 15px;
+}
+
+.mobile-results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+    gap: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.mobile-result-item {
+    aspect-ratio: 1;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.mobile-result-item.red {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+}
+
+.mobile-result-item.black {
+    background: linear-gradient(135deg, #343a40, #23272b);
+}
+
+.mobile-result-item.zero {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+}
+
+.mobile-actions {
+    display: flex;
+    flex-direction: column;
+}
+
+.mobile-action-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.mobile-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #adb5bd;
+}
+
+.mobile-result-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.mobile-btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mobile-btn-red {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    color: white;
+}
+
+.mobile-btn-black {
+    background: linear-gradient(135deg, #343a40, #23272b);
+    color: white;
+}
+
+.mobile-btn-zero {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+    color: black;
+}
+
+.mobile-btn-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+}
+
+.mobile-btn:active {
+    transform: scale(0.95);
+}
+
+.mobile-input {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 10px 15px;
+    color: white;
+    font-size: 1rem;
+}
+
+.mobile-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.mobile-input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.mobile-current-bet {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+}
+
+.mobile-bet-stake {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.mobile-bet-target {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.mobile-activity-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.mobile-activity-item:last-child {
+    border-bottom: none;
+}
+
+.mobile-activity-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    font-size: 0.875rem;
+}
+
+.mobile-activity-content {
+    flex: 1;
+}
+
+.mobile-activity-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.mobile-activity-time {
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
+.mobile-activity-value {
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+/* Touch-friendly sizing */
+@media (max-width: 480px) {
+    .mobile-result-buttons {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .mobile-btn {
+        padding: 12px 20px;
+        font-size: 1rem;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Mobile Dashboard JavaScript
+class BetikaMobileDashboard {
+    constructor() {
+        this.init();
+    }
+
+    init() {
+        this.setupSocketListeners();
+        this.setupTouchEvents();
+    }
+
+    setupSocketListeners() {
+        if (window.betikaLayout && window.betikaLayout.socket) {
+            window.betikaLayout.socket.on('bot_update', (data) => {
+                this.updateMobileDashboard(data);
+            });
+        }
+    }
+
+    setupTouchEvents() {
+        // Add touch feedback for mobile buttons
+        document.querySelectorAll('.mobile-btn').forEach(btn => {
+            btn.addEventListener('touchstart', function() {
+                this.style.transform = 'scale(0.95)';
+            });
+            btn.addEventListener('touchend', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    }
+
+    updateMobileDashboard(data) {
+        this.updateMobileStats(data.session_stats);
+        this.updateMobileResults(data.recent_results);
+        this.updateMobileCurrentBet(data.current_bet);
+        this.updateMobileActivity(data);
+    }
+
+    updateMobileStats(stats) {
+        if (!stats) return;
+
+        // Update profit
+        const profitElement = document.getElementById('mobileProfit');
+        if (profitElement) {
+            const profit = stats.total_profit || 0;
+            profitElement.textContent = `${profit >= 0 ? '+' : ''}${profit}`;
+        }
+
+        // Update win rate
+        const winRateElement = document.getElementById('mobileWinRate');
+        if (winRateElement) {
+            const winRate = stats.total_bets > 0 ? 
+                ((stats.wins / stats.total_bets) * 100).toFixed(0) : '0';
+            winRateElement.textContent = `${winRate}%`;
+        }
+
+        // Update stake
+        const stakeElement = document.getElementById('mobileStake');
+        if (stakeElement && data.stake_status) {
+            stakeElement.textContent = data.stake_status.split(' ')[0];
+        }
+    }
+
+    updateMobileResults(results) {
+        const resultsGrid = document.getElementById('mobileResultsGrid');
+        const resultCount = document.getElementById('mobileResultCount');
+        
+        if (!results || results.length === 0) {
+            resultsGrid.innerHTML = `
+                <div class="text-center text-muted py-4">
+                    <i class="fas fa-spinner fa-spin fa-2x mb-2"></i>
+                    <p class="mb-0">Waiting for results...</p>
+                </div>
+            `;
+            resultCount.textContent = '0';
+            return;
+        }
+
+        resultsGrid.innerHTML = results.slice(0, 20).map(result => {
+            const colorClass = result.type === 'red' ? 'red' : 
+                              result.type === 'black' ? 'black' : 'zero';
+            return `<div class="mobile-result-item ${colorClass}">${result.number || '?'}</div>`;
+        }).join('');
+
+        resultCount.textContent = results.length;
+    }
+
+    updateMobileCurrentBet(currentBet) {
+        const currentBetElement = document.getElementById('mobileCurrentBet');
+        
+        if (!currentBet) {
+            currentBetElement.innerHTML = `
+                <div class="text-center text-muted py-3">
+                    <i class="fas fa-pause-circle fa-2x mb-2"></i>
+                    <p class="mb-0">No active bet</p>
+                </div>
+            `;
+            return;
+        }
+
+        currentBetElement.innerHTML = `
+            <div class="mobile-current-bet">
+                <div class="mobile-bet-stake">${currentBet.stake} KSh</div>
+                <div class="mobile-bet-target">${currentBet.target}</div>
+                <small>${currentBet.timestamp}</small>
+            </div>
+        `;
+    }
+
+    updateMobileActivity(data) {
+        const activityElement = document.getElementById('mobileActivity');
+        const activities = [];
+
+        // Add current bet activity
+        if (data.current_bet) {
+            activities.push({
+                icon: 'fas fa-dice',
+                color: '#007bff',
+                title: 'Bet Placed',
+                time: data.current_bet.timestamp,
+                value: `${data.current_bet.stake} KSh`
+            });
+        }
+
+        // Add last result activity
+        if (data.last_result) {
+            activities.push({
+                icon: 'fas fa-dice',
+                color: data.last_result.type === 'red' ? '#dc3545' : 
+                       data.last_result.type === 'black' ? '#343a40' : '#ffc107',
+                title: 'New Result',
+                time: 'Just now',
+                value: data.last_result.number || data.last_result.type
+            });
+        }
+
+        if (activities.length === 0) {
+            activityElement.innerHTML = `
+                <div class="text-center text-muted py-3">
+                    <p class="mb-0">No recent activity</p>
+                </div>
+            `;
+            return;
+        }
+
+        activityElement.innerHTML = activities.map(activity => `
+            <div class="mobile-activity-item">
+                <div class="mobile-activity-icon" style="background: ${activity.color};">
+                    <i class="${activity.icon}"></i>
+                </div>
+                <div class="mobile-activity-content">
+                    <div class="mobile-activity-title">${activity.title}</div>
+                    <div class="mobile-activity-time">${activity.time}</div>
+                </div>
+                <div class="mobile-activity-value">${activity.value}</div>
+            </div>
+        `).join('');
+    }
+}
+
+// Global mobile functions
+window.addMobileResult = function(type) {
+    document.getElementById('mobileNumber').value = '';
+    // Haptic feedback if available
+    if (navigator.vibrate) {
+        navigator.vibrate(50);
+    }
+};
+
+window.submitMobileResult = function() {
+    const number = document.getElementById('mobileNumber').value;
+    const type = event.target.closest('.mobile-actions').querySelector('.mobile-btn:active')?.textContent.toLowerCase().trim();
+    
+    const data = number ? { number: parseInt(number) } : { type: type };
+    
+    fetch('/api/manual_result', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(result => {
+        if (result.success) {
+            window.betikaLayout.showNotification('Result added', 'success');
+            document.getElementById('mobileNumber').value = '';
+            if (navigator.vibrate) {
+                navigator.vibrate([100, 50, 100]);
+            }
+        } else {
+            window.betikaLayout.showNotification('Failed to add result', 'error');
+        }
+    })
+    .catch(error => {
+        console.error('Error adding manual result:', error);
+        window.betikaLayout.showNotification('Error', 'error');
+    });
+};
+
+// Initialize mobile dashboard
+document.addEventListener('DOMContentLoaded', () => {
+    window.betikaMobileDashboard = new BetikaMobileDashboard();
+});
+</script>
+{% endblock %}

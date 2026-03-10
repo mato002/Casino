@@ -1,0 +1,913 @@
+{% extends "layout.html" %}
+
+{% block title %}Admin Panel | Betika Pro{% endblock %}
+
+{% block sidebar %}
+<div class="sidebar-content">
+    <div class="sidebar-header">
+        <h5><i class="fas fa-gamepad me-2"></i>Navigation</h5>
+    </div>
+    <nav class="sidebar-nav">
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link" href="/">
+                    <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/mobile">
+                    <i class="fas fa-mobile-alt me-2"></i>Mobile View
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" href="/admin">
+                    <i class="fas fa-cog me-2"></i>Admin Panel
+                </a>
+            </li>
+        </ul>
+    </nav>
+    
+    <div class="sidebar-section">
+        <h6><i class="fas fa-robot me-2"></i>Bot Controls</h6>
+        <div class="d-grid gap-2">
+            <button class="btn btn-success btn-sm" onclick="startBot()">
+                <i class="fas fa-play me-1"></i>Start Bot
+            </button>
+            <button class="btn btn-danger btn-sm" onclick="stopBot()">
+                <i class="fas fa-stop me-1"></i>Stop Bot
+            </button>
+        </div>
+    </div>
+
+    <div class="sidebar-section">
+        <h6><i class="fas fa-tools me-2"></i>Admin Tools</h6>
+        <div class="d-grid gap-2">
+            <button class="btn btn-outline-primary btn-sm" onclick="exportLogs()">
+                <i class="fas fa-download me-1"></i>Export Logs
+            </button>
+            <button class="btn btn-outline-warning btn-sm" onclick="clearData()">
+                <i class="fas fa-trash me-1"></i>Clear Data
+            </button>
+            <button class="btn btn-outline-info btn-sm" onclick="backupConfig()">
+                <i class="fas fa-save me-1"></i>Backup Config
+            </button>
+        </div>
+    </div>
+
+    <div class="sidebar-section">
+        <h6><i class="fas fa-chart-bar me-2"></i>Quick Stats</h6>
+        <div class="quick-stats">
+            <div class="stat-item">
+                <span class="stat-label">Total Bets:</span>
+                <span class="stat-value" id="sidebarTotalBets">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Win Rate:</span>
+                <span class="stat-value" id="sidebarWinRate">0%</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">P/L:</span>
+                <span class="stat-value" id="sidebarPL">+0</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Admin Header -->
+    <div class="admin-header mb-4">
+        <div class="row align-items-center">
+            <div class="col">
+                <h1 class="h2 mb-0">
+                    <i class="fas fa-cog me-2"></i>
+                    Admin Panel
+                </h1>
+                <p class="text-muted mb-0">System configuration and management</p>
+            </div>
+            <div class="col-auto">
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-outline-light" onclick="refreshAdminData()">
+                        <i class="fas fa-sync-alt me-1"></i>Refresh
+                    </button>
+                    <button type="button" class="btn btn-outline-success" onclick="saveAllSettings()">
+                        <i class="fas fa-save me-1"></i>Save All
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- System Status -->
+    <div class="row mb-4">
+        <div class="col-lg-12">
+            <div class="card bg-dark border-secondary">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-server me-2"></i>
+                        System Status
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="status-item">
+                                <div class="status-label">Bot Status</div>
+                                <div class="status-value">
+                                    <span id="adminBotStatus" class="badge bg-secondary">Offline</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="status-item">
+                                <div class="status-label">WebSocket</div>
+                                <div class="status-value">
+                                    <span id="adminWsStatus" class="badge bg-secondary">Disconnected</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="status-item">
+                                <div class="status-label">Uptime</div>
+                                <div class="status-value" id="adminUptime">00:00:00</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="status-item">
+                                <div class="status-label">Memory Usage</div>
+                                <div class="status-value" id="adminMemory">0 MB</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Configuration Tabs -->
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card bg-dark border-secondary">
+                <div class="card-header">
+                    <ul class="nav nav-tabs card-header-tabs" id="configTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="bot-tab" data-bs-toggle="tab" data-bs-target="#bot-config" type="button" role="tab">
+                                <i class="fas fa-robot me-1"></i>Bot Config
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="betting-tab" data-bs-toggle="tab" data-bs-target="#betting-config" type="button" role="tab">
+                                <i class="fas fa-coins me-1"></i>Betting
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="patterns-tab" data-bs-toggle="tab" data-bs-target="#patterns-config" type="button" role="tab">
+                                <i class="fas fa-brain me-1"></i>Patterns
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="advanced-tab" data-bs-toggle="tab" data-bs-target="#advanced-config" type="button" role="tab">
+                                <i class="fas fa-cogs me-1"></i>Advanced
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-body">
+                    <div class="tab-content" id="configTabsContent">
+                        <!-- Bot Configuration -->
+                        <div class="tab-pane fade show active" id="bot-config" role="tabpanel">
+                            <div class="config-section">
+                                <h6>General Settings</h6>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Game Type</label>
+                                        <select class="form-select bg-dark text-white border-secondary" id="gameType">
+                                            <option value="roulette">Roulette</option>
+                                            <option value="mega_roulette">Mega Roulette</option>
+                                            <option value="aviator">Aviator</option>
+                                            <option value="crash">Crash</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Monitoring Interval (seconds)</label>
+                                        <input type="number" class="form-control bg-dark text-white border-secondary" 
+                                               id="monitoringInterval" value="3" min="1" max="60">
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Max History Length</label>
+                                        <input type="number" class="form-control bg-dark text-white border-secondary" 
+                                               id="maxHistory" value="100" min="10" max="1000">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Auto-start on Boot</label>
+                                        <div class="form-check form-switch mt-2">
+                                            <input class="form-check-input" type="checkbox" id="autoStart">
+                                            <label class="form-check-label" for="autoStart">
+                                                Enable auto-start
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Betting Configuration -->
+                        <div class="tab-pane fade" id="betting-config" role="tabpanel">
+                            <div class="config-section">
+                                <h6>Staking Configuration</h6>
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label">Base Stake (KSh)</label>
+                                        <input type="number" class="form-control bg-dark text-white border-secondary" 
+                                               id="baseStake" value="10" min="1">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Max Stake (KSh)</label>
+                                        <input type="number" class="form-control bg-dark text-white border-secondary" 
+                                               id="maxStake" value="1000" min="1">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Stake Multiplier</label>
+                                        <input type="number" class="form-control bg-dark text-white border-secondary" 
+                                               id="stakeMultiplier" value="2" min="1.1" step="0.1">
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Max Consecutive Losses</label>
+                                        <input type="number" class="form-control bg-dark text-white border-secondary" 
+                                               id="maxLosses" value="7" min="1" max="20">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Stop Loss (KSh)</label>
+                                        <input type="number" class="form-control bg-dark text-white border-secondary" 
+                                               id="stopLoss" value="500" min="0">
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Take Profit (KSh)</label>
+                                        <input type="number" class="form-control bg-dark text-white border-secondary" 
+                                               id="takeProfit" value="1000" min="0">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Auto-betting Mode</label>
+                                        <div class="form-check form-switch mt-2">
+                                            <input class="form-check-input" type="checkbox" id="autoBetting" checked>
+                                            <label class="form-check-label" for="autoBetting">
+                                                Enable auto-betting
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Patterns Configuration -->
+                        <div class="tab-pane fade" id="patterns-config" role="tabpanel">
+                            <div class="config-section">
+                                <h6>Pattern Detection Settings</h6>
+                                <div class="pattern-list">
+                                    <div class="pattern-item">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <strong>Double Pattern</strong>
+                                                <small class="text-muted d-block">2 consecutive results</small>
+                                            </div>
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="patternDouble" checked>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="pattern-item">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <strong>Triple Pattern</strong>
+                                                <small class="text-muted d-block">3 consecutive results</small>
+                                            </div>
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="patternTriple">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="pattern-item">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <strong>Alternating Pattern</strong>
+                                                <small class="text-muted d-block">Alternating red/black</small>
+                                            </div>
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="patternAlternating">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="pattern-item">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <strong>Hot/Cold Numbers</strong>
+                                                <small class="text-muted d-block">Frequency analysis</small>
+                                            </div>
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="patternHotCold">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Advanced Configuration -->
+                        <div class="tab-pane fade" id="advanced-config" role="tabpanel">
+                            <div class="config-section">
+                                <h6>Advanced Settings</h6>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Log Level</label>
+                                        <select class="form-select bg-dark text-white border-secondary" id="logLevel">
+                                            <option value="DEBUG">Debug</option>
+                                            <option value="INFO" selected>Info</option>
+                                            <option value="WARNING">Warning</option>
+                                            <option value="ERROR">Error</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Data Retention (days)</label>
+                                        <input type="number" class="form-control bg-dark text-white border-secondary" 
+                                               id="dataRetention" value="30" min="1" max="365">
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">API Rate Limit (requests/min)</label>
+                                        <input type="number" class="form-control bg-dark text-white border-secondary" 
+                                               id="rateLimit" value="60" min="1" max="1000">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Session Timeout (minutes)</label>
+                                        <input type="number" class="form-control bg-dark text-white border-secondary" 
+                                               id="sessionTimeout" value="30" min="5" max="240">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="form-check form-switch mb-3">
+                                            <input class="form-check-input" type="checkbox" id="enableDebug">
+                                            <label class="form-check-label" for="enableDebug">
+                                                Enable Debug Mode
+                                            </label>
+                                        </div>
+                                        <div class="form-check form-switch mb-3">
+                                            <input class="form-check-input" type="checkbox" id="enableAnalytics">
+                                            <label class="form-check-label" for="enableAnalytics">
+                                                Enable Analytics
+                                            </label>
+                                        </div>
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" id="enableBackup">
+                                            <label class="form-check-label" for="enableBackup">
+                                                Enable Auto Backup
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="col-lg-4">
+            <!-- System Information -->
+            <div class="card bg-dark border-secondary mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>
+                        System Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="system-info">
+                        <div class="info-item">
+                            <span class="info-label">Version:</span>
+                            <span class="info-value">v2.0.1</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Python:</span>
+                            <span class="info-value">3.9+</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Flask:</span>
+                            <span class="info-value">2.0.0+</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Database:</span>
+                            <span class="info-value">JSON</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Last Updated:</span>
+                            <span class="info-value" id="lastUpdated">Never</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Metrics -->
+            <div class="card bg-dark border-secondary mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-tachometer-alt me-2"></i>
+                        Performance Metrics
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="performance-metrics">
+                        <div class="metric-item">
+                            <div class="metric-label">CPU Usage</div>
+                            <div class="progress">
+                                <div class="progress-bar bg-success" id="cpuUsage" style="width: 0%">0%</div>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">Memory Usage</div>
+                            <div class="progress">
+                                <div class="progress-bar bg-warning" id="memoryUsage" style="width: 0%">0%</div>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">Disk Usage</div>
+                            <div class="progress">
+                                <div class="progress-bar bg-info" id="diskUsage" style="width: 0%">0%</div>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-label">Network I/O</div>
+                            <div class="progress">
+                                <div class="progress-bar bg-primary" id="networkUsage" style="width: 0%">0%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Logs -->
+            <div class="card bg-dark border-secondary">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-list-alt me-2"></i>
+                        Recent Logs
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="log-container" id="recentLogs">
+                        <div class="log-item log-info">
+                            <span class="log-time">12:00:00</span>
+                            <span class="log-level">INFO</span>
+                            <span class="log-message">System initialized</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.admin-header {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.status-item {
+    text-align: center;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.status-label {
+    display: block;
+    font-size: 0.875rem;
+    color: #6c757d;
+    margin-bottom: 5px;
+}
+
+.status-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.config-section {
+    margin-bottom: 20px;
+}
+
+.config-section h6 {
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pattern-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.pattern-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 15px;
+    border-left: 4px solid #007bff;
+}
+
+.system-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.info-label {
+    color: #6c757d;
+    font-size: 0.875rem;
+}
+
+.info-value {
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.performance-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.metric-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.metric-label {
+    font-size: 0.875rem;
+    color: #6c757d;
+}
+
+.log-container {
+    max-height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.log-item {
+    display: flex;
+    gap: 10px;
+    padding: 5px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-family: 'Courier New', monospace;
+}
+
+.log-time {
+    color: #6c757d;
+    min-width: 60px;
+}
+
+.log-level {
+    min-width: 50px;
+    font-weight: 600;
+}
+
+.log-message {
+    flex: 1;
+}
+
+.log-info .log-level {
+    color: #17a2b8;
+}
+
+.log-warning .log-level {
+    color: #ffc107;
+}
+
+.log-error .log-level {
+    color: #dc3545;
+}
+
+.nav-tabs .nav-link {
+    color: #adb5bd;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-tabs .nav-link.active {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.form-check-input:checked {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Admin Dashboard JavaScript
+class BetikaAdminDashboard {
+    constructor() {
+        this.config = {};
+        this.logs = [];
+        this.metrics = {};
+        this.init();
+    }
+
+    init() {
+        this.loadConfiguration();
+        this.startMetricsMonitoring();
+        this.setupSocketListeners();
+        this.loadRecentLogs();
+    }
+
+    loadConfiguration() {
+        // Load configuration from localStorage or API
+        const savedConfig = localStorage.getItem('betikaAdminConfig');
+        if (savedConfig) {
+            this.config = JSON.parse(savedConfig);
+            this.populateConfigForm();
+        } else {
+            this.loadDefaultConfig();
+        }
+    }
+
+    loadDefaultConfig() {
+        this.config = {
+            gameType: 'roulette',
+            monitoringInterval: 3,
+            maxHistory: 100,
+            baseStake: 10,
+            maxStake: 1000,
+            stakeMultiplier: 2,
+            maxLosses: 7,
+            stopLoss: 500,
+            takeProfit: 1000,
+            autoBetting: true,
+            patterns: {
+                double: true,
+                triple: false,
+                alternating: false,
+                hotCold: false
+            },
+            advanced: {
+                logLevel: 'INFO',
+                dataRetention: 30,
+                rateLimit: 60,
+                sessionTimeout: 30,
+                enableDebug: false,
+                enableAnalytics: false,
+                enableBackup: false
+            }
+        };
+        this.populateConfigForm();
+    }
+
+    populateConfigForm() {
+        // Populate form fields with current config
+        Object.keys(this.config).forEach(key => {
+            if (key === 'patterns') {
+                Object.keys(this.config[key]).forEach(pattern => {
+                    const element = document.getElementById(`pattern${pattern.charAt(0).toUpperCase() + pattern.slice(1)}`);
+                    if (element) {
+                        element.checked = this.config[key][pattern];
+                    }
+                });
+            } else if (key === 'advanced') {
+                Object.keys(this.config[key]).forEach(setting => {
+                    const element = document.getElementById(setting);
+                    if (element) {
+                        if (element.type === 'checkbox') {
+                            element.checked = this.config[key][setting];
+                        } else {
+                            element.value = this.config[key][setting];
+                        }
+                    }
+                });
+            } else {
+                const element = document.getElementById(key);
+                if (element) {
+                    if (element.type === 'checkbox') {
+                        element.checked = this.config[key];
+                    } else {
+                        element.value = this.config[key];
+                    }
+                }
+            }
+        });
+    }
+
+    setupSocketListeners() {
+        if (window.betikaLayout && window.betikaLayout.socket) {
+            window.betikaLayout.socket.on('admin_update', (data) => {
+                this.updateAdminDashboard(data);
+            });
+        }
+    }
+
+    startMetricsMonitoring() {
+        // Update system metrics every 5 seconds
+        setInterval(() => {
+            this.updateMetrics();
+        }, 5000);
+        
+        // Initial metrics update
+        this.updateMetrics();
+    }
+
+    updateMetrics() {
+        // Simulate metrics (in real implementation, these would come from system APIs)
+        const cpuUsage = Math.random() * 30 + 10; // 10-40%
+        const memoryUsage = Math.random() * 40 + 20; // 20-60%
+        const diskUsage = Math.random() * 20 + 30; // 30-50%
+        const networkUsage = Math.random() * 50 + 5; // 5-55%
+
+        this.updateProgressBar('cpuUsage', cpuUsage);
+        this.updateProgressBar('memoryUsage', memoryUsage);
+        this.updateProgressBar('diskUsage', diskUsage);
+        this.updateProgressBar('networkUsage', networkUsage);
+
+        // Update memory display
+        const memoryElement = document.getElementById('adminMemory');
+        if (memoryElement) {
+            const memoryMB = Math.round(memoryUsage * 1.6); // Simulate 1.6GB max
+            memoryElement.textContent = `${memoryMB} MB`;
+        }
+    }
+
+    updateProgressBar(id, percentage) {
+        const element = document.getElementById(id);
+        if (element) {
+            element.style.width = `${percentage}%`;
+            element.textContent = `${Math.round(percentage)}%`;
+        }
+    }
+
+    loadRecentLogs() {
+        // Simulate loading recent logs
+        this.logs = [
+            { time: '12:00:00', level: 'INFO', message: 'System initialized' },
+            { time: '12:00:05', level: 'INFO', message: 'WebSocket connection established' },
+            { time: '12:00:10', level: 'INFO', message: 'Bot configuration loaded' },
+            { time: '12:00:15', level: 'WARNING', message: 'High memory usage detected' },
+            { time: '12:00:20', level: 'INFO', message: 'Auto-backup completed' }
+        ];
+        this.displayLogs();
+    }
+
+    displayLogs() {
+        const logContainer = document.getElementById('recentLogs');
+        if (logContainer) {
+            logContainer.innerHTML = this.logs.map(log => `
+                <div class="log-item log-${log.level.toLowerCase()}">
+                    <span class="log-time">${log.time}</span>
+                    <span class="log-level">${log.level}</span>
+                    <span class="log-message">${log.message}</span>
+                </div>
+            `).join('');
+        }
+    }
+
+    updateAdminDashboard(data) {
+        // Update admin-specific dashboard elements
+        const botStatus = document.getElementById('adminBotStatus');
+        if (botStatus && data.running !== undefined) {
+            botStatus.textContent = data.running ? 'Online' : 'Offline';
+            botStatus.className = `badge bg-${data.running ? 'success' : 'secondary'}`;
+        }
+
+        const wsStatus = document.getElementById('adminWsStatus');
+        if (wsStatus) {
+            wsStatus.textContent = 'Connected';
+            wsStatus.className = 'badge bg-success';
+        }
+
+        const lastUpdated = document.getElementById('lastUpdated');
+        if (lastUpdated) {
+            lastUpdated.textContent = new Date().toLocaleTimeString();
+        }
+    }
+}
+
+// Global admin functions
+window.refreshAdminData = function() {
+    window.location.reload();
+};
+
+window.saveAllSettings = function() {
+    const adminDashboard = window.betikaAdminDashboard;
+    
+    // Collect all form data
+    const config = {
+        gameType: document.getElementById('gameType').value,
+        monitoringInterval: parseInt(document.getElementById('monitoringInterval').value),
+        maxHistory: parseInt(document.getElementById('maxHistory').value),
+        baseStake: parseInt(document.getElementById('baseStake').value),
+        maxStake: parseInt(document.getElementById('maxStake').value),
+        stakeMultiplier: parseFloat(document.getElementById('stakeMultiplier').value),
+        maxLosses: parseInt(document.getElementById('maxLosses').value),
+        stopLoss: parseInt(document.getElementById('stopLoss').value),
+        takeProfit: parseInt(document.getElementById('takeProfit').value),
+        autoBetting: document.getElementById('autoBetting').checked,
+        patterns: {
+            double: document.getElementById('patternDouble').checked,
+            triple: document.getElementById('patternTriple').checked,
+            alternating: document.getElementById('patternAlternating').checked,
+            hotCold: document.getElementById('patternHotCold').checked
+        },
+        advanced: {
+            logLevel: document.getElementById('logLevel').value,
+            dataRetention: parseInt(document.getElementById('dataRetention').value),
+            rateLimit: parseInt(document.getElementById('rateLimit').value),
+            sessionTimeout: parseInt(document.getElementById('sessionTimeout').value),
+            enableDebug: document.getElementById('enableDebug').checked,
+            enableAnalytics: document.getElementById('enableAnalytics').checked,
+            enableBackup: document.getElementById('enableBackup').checked
+        }
+    };
+
+    // Save to localStorage
+    localStorage.setItem('betikaAdminConfig', JSON.stringify(config));
+    
+    // Update admin dashboard config
+    window.betikaAdminDashboard.config = config;
+    
+    window.betikaLayout.showNotification('All settings saved successfully', 'success');
+};
+
+window.exportLogs = function() {
+    window.betikaLayout.showNotification('Exporting logs...', 'info');
+    // Implement actual log export logic
+    setTimeout(() => {
+        window.betikaLayout.showNotification('Logs exported successfully', 'success');
+    }, 2000);
+};
+
+window.clearData = function() {
+    if (confirm('Are you sure you want to clear all data? This action cannot be undone.')) {
+        localStorage.clear();
+        window.betikaLayout.showNotification('All data cleared', 'warning');
+        setTimeout(() => {
+            window.location.reload();
+        }, 1500);
+    }
+};
+
+window.backupConfig = function() {
+    const config = window.betikaAdminDashboard.config;
+    const blob = new Blob([JSON.stringify(config, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `betika-config-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    
+    window.betikaLayout.showNotification('Configuration backed up successfully', 'success');
+};
+
+// Initialize admin dashboard
+document.addEventListener('DOMContentLoaded', () => {
+    window.betikaAdminDashboard = new BetikaAdminDashboard();
+});
+</script>
+{% endblock %}

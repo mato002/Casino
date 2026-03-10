@@ -1,0 +1,605 @@
+{% extends "layout.html" %}
+
+{% block title %}Dashboard | Betika Pro{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Page Header -->
+    <div class="page-header mb-4">
+        <div class="row align-items-center">
+            <div class="col">
+                <h1 class="h2 mb-0">
+                    <i class="fas fa-tachometer-alt me-2"></i>
+                    Dashboard
+                </h1>
+                <p class="text-muted mb-0">Live pattern analysis and betting automation</p>
+            </div>
+            <div class="col-auto">
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-outline-light" onclick="refreshData()">
+                        <i class="fas fa-sync-alt me-1"></i>Refresh
+                    </button>
+                    <button type="button" class="btn btn-outline-light" onclick="exportData()">
+                        <i class="fas fa-download me-1"></i>Export
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Overview -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="stat-card bg-success bg-gradient">
+                <div class="stat-card-body">
+                    <div class="stat-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h6 class="stat-label">Total Profit</h6>
+                        <div class="stat-value" id="totalProfit">+0 KSh</div>
+                        <small class="stat-change">+0% today</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="stat-card bg-info bg-gradient">
+                <div class="stat-card-body">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h6 class="stat-label">Win Rate</h6>
+                        <div class="stat-value" id="winRate">0%</div>
+                        <small class="stat-change">0/0 bets</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="stat-card bg-warning bg-gradient">
+                <div class="stat-card-body">
+                    <div class="stat-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h6 class="stat-label">Current Stake</h6>
+                        <div class="stat-value" id="currentStake">10 KSh</div>
+                        <small class="stat-change">Level 1</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="stat-card bg-danger bg-gradient">
+                <div class="stat-card-body">
+                    <div class="stat-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h6 class="stat-label">Active Patterns</h6>
+                        <div class="stat-value" id="activePatterns">0</div>
+                        <small class="stat-change">Monitoring</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="row">
+        <!-- Left Column -->
+        <div class="col-lg-8">
+            <!-- Live Results -->
+            <div class="card bg-dark border-secondary mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-dice me-2"></i>
+                        Live Results
+                    </h5>
+                    <span class="badge bg-primary" id="resultCount">0 results</span>
+                </div>
+                <div class="card-body">
+                    <div class="results-grid" id="resultsGrid">
+                        <div class="text-center text-muted py-5">
+                            <i class="fas fa-spinner fa-spin fa-2x mb-3"></i>
+                            <p>Waiting for results...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pattern Analysis -->
+            <div class="card bg-dark border-secondary mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-brain me-2"></i>
+                        Pattern Analysis
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="patterns-container" id="patternsContainer">
+                        <div class="text-center text-muted py-4">
+                            <p>No active patterns detected</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Betting History -->
+            <div class="card bg-dark border-secondary">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-history me-2"></i>
+                        Betting History
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Stake</th>
+                                    <th>Target</th>
+                                    <th>Result</th>
+                                    <th>P/L</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bettingHistory">
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted">No betting history yet</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="col-lg-4">
+            <!-- Current Bet -->
+            <div class="card bg-dark border-secondary mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-dice-d20 me-2"></i>
+                        Current Bet
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div id="currentBetInfo">
+                        <div class="text-center text-muted py-4">
+                            <i class="fas fa-pause-circle fa-2x mb-3"></i>
+                            <p>No active bet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manual Controls -->
+            <div class="card bg-dark border-secondary mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-gamepad me-2"></i>
+                        Manual Controls
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="manual-controls">
+                        <div class="mb-3">
+                            <label class="form-label">Enter Result</label>
+                            <div class="btn-group w-100" role="group">
+                                <button type="button" class="btn btn-outline-success" onclick="addManualResult('red')">
+                                    <i class="fas fa-square"></i> Red
+                                </button>
+                                <button type="button" class="btn btn-outline-dark" onclick="addManualResult('black')">
+                                    <i class="fas fa-square"></i> Black
+                                </button>
+                                <button type="button" class="btn btn-outline-warning" onclick="addManualResult('zero')">
+                                    <i class="fas fa-circle"></i> Zero
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Number (Optional)</label>
+                            <input type="number" class="form-control bg-dark text-white border-secondary" 
+                                   id="manualNumber" min="0" max="36" placeholder="0-36">
+                        </div>
+                        <button type="button" class="btn btn-primary w-100" onclick="submitManualResult()">
+                            <i class="fas fa-plus me-1"></i>Add Result
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div class="card bg-dark border-secondary">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-cog me-2"></i>
+                        Quick Settings
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="settings-form">
+                        <div class="mb-3">
+                            <label class="form-label">Base Stake</label>
+                            <input type="number" class="form-control bg-dark text-white border-secondary" 
+                                   id="baseStake" value="10" min="1">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Max Stake</label>
+                            <input type="number" class="form-control bg-dark text-white border-secondary" 
+                                   id="maxStake" value="1000" min="1">
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="autoMode" checked>
+                            <label class="form-check-label" for="autoMode">
+                                Auto Betting Mode
+                            </label>
+                        </div>
+                        <button type="button" class="btn btn-outline-primary w-100" onclick="saveSettings()">
+                            <i class="fas fa-save me-1"></i>Save Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.stat-card {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card-body {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+.stat-icon {
+    font-size: 2rem;
+    opacity: 0.8;
+    margin-right: 1rem;
+}
+
+.stat-content {
+    flex: 1;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    opacity: 0.8;
+    margin-bottom: 0.25rem;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.stat-change {
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.result-item {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.result-item:hover {
+    transform: scale(1.1);
+}
+
+.result-item.red {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+}
+
+.result-item.black {
+    background: linear-gradient(135deg, #343a40, #23272b);
+}
+
+.result-item.zero {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+}
+
+.pattern-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--primary-color);
+}
+
+.pattern-name {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.pattern-details {
+    font-size: 0.875rem;
+    opacity: 0.8;
+}
+
+.confidence-high {
+    color: #28a745;
+}
+
+.confidence-medium {
+    color: #ffc107;
+}
+
+.confidence-low {
+    color: #dc3545;
+}
+
+.current-bet-active {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.bet-stake {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.bet-target {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    .stat-card-body {
+        padding: 1rem;
+    }
+    
+    .stat-icon {
+        font-size: 1.5rem;
+        margin-right: 0.75rem;
+    }
+    
+    .stat-value {
+        font-size: 1.2rem;
+    }
+    
+    .results-grid {
+        grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+        gap: 8px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Dashboard specific JavaScript
+class BetikaDashboard {
+    constructor() {
+        this.bettingHistory = [];
+        this.results = [];
+        this.init();
+    }
+
+    init() {
+        this.setupSocketListeners();
+        this.loadInitialData();
+    }
+
+    setupSocketListeners() {
+        if (window.betikaLayout && window.betikaLayout.socket) {
+            window.betikaLayout.socket.on('bot_update', (data) => {
+                this.updateDashboard(data);
+            });
+        }
+    }
+
+    loadInitialData() {
+        // Load initial data from API
+        fetch('/api/status')
+            .then(response => response.json())
+            .then(data => {
+                this.updateDashboard({ session_stats: data.session_stats });
+            })
+            .catch(error => console.error('Error loading initial data:', error));
+    }
+
+    updateDashboard(data) {
+        this.updateStats(data.session_stats);
+        this.updateResults(data.recent_results);
+        this.updatePatterns(data.active_patterns);
+        this.updateCurrentBet(data.current_bet);
+    }
+
+    updateStats(stats) {
+        if (!stats) return;
+
+        // Update profit
+        const profitElement = document.getElementById('totalProfit');
+        if (profitElement) {
+            const profit = stats.total_profit || 0;
+            profitElement.textContent = `${profit >= 0 ? '+' : ''}${profit} KSh`;
+        }
+
+        // Update win rate
+        const winRateElement = document.getElementById('winRate');
+        if (winRateElement) {
+            const winRate = stats.total_bets > 0 ? 
+                ((stats.wins / stats.total_bets) * 100).toFixed(1) : '0.0';
+            winRateElement.textContent = `${winRate}%`;
+        }
+
+        // Update stake
+        const stakeElement = document.getElementById('currentStake');
+        if (stakeElement && data.stake_status) {
+            stakeElement.textContent = data.stake_status;
+        }
+    }
+
+    updateResults(results) {
+        const resultsGrid = document.getElementById('resultsGrid');
+        const resultCount = document.getElementById('resultCount');
+        
+        if (!results || results.length === 0) {
+            resultsGrid.innerHTML = `
+                <div class="text-center text-muted py-5">
+                    <i class="fas fa-spinner fa-spin fa-2x mb-3"></i>
+                    <p>Waiting for results...</p>
+                </div>
+            `;
+            resultCount.textContent = '0 results';
+            return;
+        }
+
+        resultsGrid.innerHTML = results.map(result => {
+            const colorClass = result.type === 'red' ? 'red' : 
+                              result.type === 'black' ? 'black' : 'zero';
+            return `<div class="result-item ${colorClass}">${result.number || '?'}</div>`;
+        }).join('');
+
+        resultCount.textContent = `${results.length} results`;
+    }
+
+    updatePatterns(patterns) {
+        const patternsContainer = document.getElementById('patternsContainer');
+        const activePatternsElement = document.getElementById('activePatterns');
+        
+        if (!patterns || patterns.length === 0) {
+            patternsContainer.innerHTML = `
+                <div class="text-center text-muted py-4">
+                    <p>No active patterns detected</p>
+                </div>
+            `;
+            activePatternsElement.textContent = '0';
+            return;
+        }
+
+        patternsContainer.innerHTML = patterns.map(pattern => `
+            <div class="pattern-item">
+                <div class="pattern-name">${pattern.name}</div>
+                <div class="pattern-details">
+                    Target: ${pattern.target} | 
+                    Confidence: <span class="confidence-${pattern.confidence}">${pattern.confidence}</span>
+                </div>
+            </div>
+        `).join('');
+
+        activePatternsElement.textContent = patterns.length;
+    }
+
+    updateCurrentBet(currentBet) {
+        const currentBetInfo = document.getElementById('currentBetInfo');
+        
+        if (!currentBet) {
+            currentBetInfo.innerHTML = `
+                <div class="text-center text-muted py-4">
+                    <i class="fas fa-pause-circle fa-2x mb-3"></i>
+                    <p>No active bet</p>
+                </div>
+            `;
+            return;
+        }
+
+        currentBetInfo.innerHTML = `
+            <div class="current-bet-active">
+                <div class="bet-stake">${currentBet.stake} KSh</div>
+                <div class="bet-target">Target: ${currentBet.target}</div>
+                <small>${currentBet.timestamp}</small>
+            </div>
+        `;
+    }
+}
+
+// Global functions
+window.addManualResult = function(type) {
+    document.getElementById('manualNumber').value = '';
+    // Visual feedback
+    event.target.classList.add('active');
+    setTimeout(() => event.target.classList.remove('active'), 200);
+};
+
+window.submitManualResult = function() {
+    const number = document.getElementById('manualNumber').value;
+    const type = event.target.closest('.manual-controls').querySelector('.btn.active')?.textContent.toLowerCase().trim();
+    
+    const data = number ? { number: parseInt(number) } : { type: type };
+    
+    fetch('/api/manual_result', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(result => {
+        if (result.success) {
+            window.betikaLayout.showNotification('Result added successfully', 'success');
+            document.getElementById('manualNumber').value = '';
+        } else {
+            window.betikaLayout.showNotification('Failed to add result', 'error');
+        }
+    })
+    .catch(error => {
+        console.error('Error adding manual result:', error);
+        window.betikaLayout.showNotification('Error adding result', 'error');
+    });
+};
+
+window.refreshData = function() {
+    window.location.reload();
+};
+
+window.exportData = function() {
+    window.betikaLayout.showNotification('Export feature coming soon', 'info');
+};
+
+window.saveSettings = function() {
+    const baseStake = document.getElementById('baseStake').value;
+    const maxStake = document.getElementById('maxStake').value;
+    const autoMode = document.getElementById('autoMode').checked;
+    
+    // Save settings (implement actual saving logic)
+    localStorage.setItem('betikaSettings', JSON.stringify({
+        baseStake, maxStake, autoMode
+    }));
+    
+    window.betikaLayout.showNotification('Settings saved successfully', 'success');
+};
+
+// Initialize dashboard
+document.addEventListener('DOMContentLoaded', () => {
+    window.betikaDashboard = new BetikaDashboard();
+});
+</script>
+{% endblock %}

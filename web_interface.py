@@ -15,10 +15,10 @@ from casino_bot.betika_integration import (
     BetikaGameType, BetikaResultType, BetikaGameResult, 
     BetikaPatternDetector
 )
-from casino_bot.core.improved_betting_bot import ImprovedBettingBot
-from casino_bot.controllers.smart_stake_controller import StakingStrategyEngine
+from casino_bot.core.betting_engine import BettingEngine
 from casino_bot.controllers.stake_controller import StakeController
 from casino_bot.utils.result_collector import ResultType
+from casino_bot.betika_real_monitor import BetikaRealMonitor
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'betika_bot_secret'
@@ -30,6 +30,9 @@ class WebBetikaBot:
         self.pattern_detector = BetikaPatternDetector(game_type)
         self.stake_controller = StakeController()
         self.betting_engine = BettingEngine(self.stake_controller)
+        
+        # Real Betika monitor for automatic result detection
+        self.real_monitor = BetikaRealMonitor(game_type)
         
         self.running = False
         self.bot_thread = None
@@ -45,6 +48,9 @@ class WebBetikaBot:
         self.current_bet = None
         self.last_result = None
         self.pattern_history = []
+        
+        # Monitoring mode
+        self.auto_detect_mode = True  # Default to automatic detection
         
     def start_web_mode(self):
         """Start bot in web mode"""
@@ -70,9 +76,20 @@ class WebBetikaBot:
     
     def _web_main_loop(self):
         """Main loop for web mode"""
-        while self.running:
+        if self.auto_detect_mode:
+            # Use real Betika monitoring
+            print("🤖 Starting REAL Betika monitoring...")
+            success = self.real_monitor.start_monitoring(self._process_real_result)
+            if not success:
+                print("❌ Failed to start real monitoring, falling back to simulation")
+                self.auto_detect_mode = False
+        else:
+            print("🎮 Using simulation mode")
+        
+        # Fallback to simulation if real monitoring fails
+        while self.running and not self.auto_detect_mode:
             try:
-                # Simulate getting new result (replace with Betika API)
+                # Simulate getting new result (fallback)
                 new_result = self.pattern_detector.simulate_result()
                 
                 if new_result:
@@ -83,11 +100,18 @@ class WebBetikaBot:
                     self._emit_web_update()
                 
                 # Wait before next check
-                time.sleep(3)  # Reduced to 3 seconds for more responsive updates
+                time.sleep(3)
                 
             except Exception as e:
                 print(f"Web bot error: {e}")
                 time.sleep(3)
+    
+    def _process_real_result(self, result: BetikaGameResult):
+        """Process result from real Betika monitoring"""
+        print(f"🎯 REAL BETIKA RESULT DETECTED: {result}")
+        self._process_web_result(result)
+        self._check_web_betting_opportunity()
+        self._emit_web_update()
     
     def _process_web_result(self, result: BetikaGameResult):
         """Process result and update web data"""
@@ -258,17 +282,17 @@ web_bot = WebBetikaBot()
 @app.route('/')
 def index():
     """Main dashboard page"""
-    return render_template('index.html')
+    return render_template('dashboard.html')
 
 @app.route('/mobile')
 def mobile():
     """Mobile dashboard page"""
-    return render_template('mobile.html')
+    return render_template('mobile_dashboard.html')
 
 @app.route('/admin')
 def admin():
     """Admin panel page"""
-    return render_template('admin.html')
+    return render_template('admin_dashboard.html')
 
 @app.route('/api/status')
 def api_status():
@@ -276,7 +300,9 @@ def api_status():
     return jsonify({
         "running": web_bot.running,
         "game_type": web_bot.game_type.value,
-        "session_stats": web_bot.session_stats
+        "session_stats": web_bot.session_stats,
+        "auto_detect_mode": web_bot.auto_detect_mode,
+        "monitoring_status": "Active" if web_bot.auto_detect_mode and web_bot.running else "Inactive"
     })
 
 @app.route('/api/manual_result', methods=['POST'])
@@ -303,6 +329,43 @@ def api_stop():
     success = web_bot.stop_web_mode()
     return jsonify({"success": success, "message": "Bot stopped"})
 
+@app.route('/api/toggle_mode', methods=['POST'])
+def api_toggle_mode():
+    """Toggle between automatic detection and manual mode"""
+    web_bot.auto_detect_mode = not web_bot.auto_detect_mode
+    mode = "automatic detection" if web_bot.auto_detect_mode else "manual mode"
+    return jsonify({
+        "success": True, 
+        "message": f"Switched to {mode}",
+        "auto_detect_mode": web_bot.auto_detect_mode
+    })
+
+@app.route('/api/set_game', methods=['POST'])
+def api_set_game():
+    """Set the game type for monitoring"""
+    data = request.get_json()
+    game_type_str = data.get('game_type', 'roulette')
+    
+    game_map = {
+        'roulette': BetikaGameType.ROULETTE,
+        'mega_roulette': BetikaGameType.MEGA_ROULETTE,
+        'aviator': BetikaGameType.AVIATOR
+    }
+    
+    if game_type_str in game_map:
+        web_bot.game_type = game_map[game_type_str]
+        web_bot.pattern_detector = BetikaPatternDetector(web_bot.game_type)
+        web_bot.real_monitor = BetikaRealMonitor(web_bot.game_type)
+        return jsonify({
+            "success": True, 
+            "message": f"Game set to {game_type_str}"
+        })
+    else:
+        return jsonify({
+            "success": False, 
+            "message": "Invalid game type"
+        })
+
 @socketio.on('connect')
 def handle_connect():
     """Handle client connection"""
@@ -313,6 +376,8 @@ def handle_connect():
 if __name__ == '__main__':
     print("🌐 Starting Betika Bot Web Interface...")
     print("📊 Dashboard will be available at: http://localhost:5000")
-    print("🎮 Start the bot from the web interface!")
+    print("🤖 Bot will automatically detect results from Betika website")
+    print("🎮 Manual controls available as backup")
+    print("🎯 Start the bot from the web interface!")
     
     socketio.run(app, debug=True, host='0.0.0.0', port=5000)
